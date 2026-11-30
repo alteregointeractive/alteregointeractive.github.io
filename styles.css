@@ -11,8 +11,8 @@
   --border-strong: rgba(242, 237, 227, 0.22);
 
   --ink: #f2ede3;
-  --ink-dim: #a9a297;
-  --ink-faint: #6f6a63;
+  --ink-dim: #b8b1a6;
+  --ink-faint: #989186;
 
   --gold: #e3ad58;
   --gold-bright: #ffd996;
@@ -444,23 +444,24 @@ button {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
+  gap: 5px;
 }
 
 .metric-val {
-  font-family: var(--font-display);
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
+  font-family: var(--font-sans);
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
   color: var(--gold-bright);
 }
 
 .metric-label {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--ink-faint);
+  color: var(--ink-dim);
 }
 
 /* ==========================================================================
@@ -499,8 +500,9 @@ button {
 }
 
 .section-note {
-  font-family: var(--font-mono);
-  font-size: 12px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
   color: var(--ink-faint);
   letter-spacing: 0.04em;
 }
@@ -656,10 +658,11 @@ button {
   display: flex;
   align-items: center;
   padding: 2px 4px;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
   color: var(--ink-dim);
-  letter-spacing: 0.03em;
+  letter-spacing: 0.01em;
   line-height: 1.45;
   min-height: 22px;
 }
@@ -802,9 +805,10 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  color: var(--ink-faint);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-dim);
 }
 
 .platform-note svg {
@@ -970,12 +974,13 @@ button {
 }
 
 .game-tag {
-  padding: 4px 10px;
+  padding: 5px 11px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.035);
+  background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--border);
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
   color: var(--ink-dim);
 }
 
@@ -1023,9 +1028,10 @@ button {
 }
 
 .free-tag {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.1em;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink-faint);
 }
@@ -1575,10 +1581,10 @@ button {
     padding-top: 18px;
   }
   .metric-val {
-    font-size: 13.5px;
+    font-size: 16px;
   }
   .metric-label {
-    font-size: 9.5px;
+    font-size: 11px;
   }
   .section {
     padding: 18px 0 28px;
