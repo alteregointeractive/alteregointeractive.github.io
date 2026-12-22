@@ -19,7 +19,6 @@
     } catch (e) { return true; }
   })();
   let lite = slow || /[?&]lite\b/.test(location.search);
-  root.classList.toggle('lite', lite);
 
   /* ---------- Dil: iki dil de HTML'de durur, CSS yalnızca seçileni gösterir ---------- */
   const say = (tr, en) => (root.lang === 'tr' ? tr : en);
@@ -38,21 +37,43 @@
     const big = (panel(v) ? sharp : wide).matches;
     return (big ? v.dataset.w : v.dataset.t).replace('{lang}', root.lang);
   };
-  let turn = 0, moving = 0;
-  /* Hafif modda aynı anda tek video oynar: ekranı en çok dolduran bölüm, ilk ekrandaysa sırayla bir panel */
+  let moving = 0;
+
+  /* Hafif modda beş panel tek videoda birleşik oynar: beş ayrı video ekran kartı olmadan 30 kareye düşüyor.
+     Panellerin oranı pencereye göre değişir, en yakın orandaki video seçilir. */
+  const panels = document.querySelector('.panels');
+  const strip = document.createElement('video');
+  Object.assign(strip, { className: 'strip', muted: true, loop: true, playsInline: true, preload: 'none', tabIndex: -1 });
+  strip.setAttribute('aria-hidden', 'true');
+  strip.addEventListener('playing', () => root.classList.add('strip-on'));
+  const fitStrip = () => {
+    const r = panels.clientWidth / panels.clientHeight;
+    const near = (innerWidth >= 1180 ? [132, 150, 168, 188] : [200, 250, 310]).reduce((m, k) => (Math.abs(Math.log(k / 100 / r)) < Math.abs(Math.log(m / 100 / r)) ? k : m));
+    const src = `assets/v/serit-${near}.mp4`;
+    if (strip.getAttribute('src') !== src) { root.classList.remove('strip-on'); strip.src = src; }
+  };
+  let fitting = 0;
+  const goLite = () => {
+    lite = true; root.classList.add('lite'); panels.append(strip); /* sona eklenir: ilk panelin ölçüsü :first-child'a bağlı */
+    addEventListener('resize', () => { clearTimeout(fitting); fitting = setTimeout(() => { if (strip.src) { fitStrip(); sync(); } }, 250); });
+  };
+
+  /* Hafif modda aynı anda tek video oynar: ekranı en çok dolduran bölüm ya da ilk ekranın birleşik videosu */
   const single = () => {
     const best = videos.filter((v) => !panel(v)).reduce((m, v) => ((v.area || 0) > (m ? m.area : 0) ? v : m), null);
-    const row = videos.filter((v) => panel(v) && v.shown);
-    return row.length && (!best || row[0].area > .5) ? row[turn % row.length] : best;
+    const hero = videos.find((v) => panel(v) && v.shown);
+    return hero && (!best || hero.area > .5) ? strip : best;
   };
+  const play = (v) => { if (v.paused) { const p = v.play(); if (p) p.catch(() => {}); } };
   const sync = () => {
     const one = lite ? single() : null;
     videos.forEach((v) => {
       if (motion && !moving && v.shown && (!lite || v === one)) {
         if (!v.src) v.src = pick(v);
-        if (v.paused) { const p = v.play(); if (p) p.catch(() => {}); }
+        play(v);
       } else if (!v.paused) v.pause();
     });
+    if (lite && motion && !moving && one === strip) { if (!strip.src) fitStrip(); play(strip); } else if (!strip.paused) strip.pause();
   };
   videos.forEach((v) => v.addEventListener('playing', () => v.classList.add('on')));
   const watch = () => {
@@ -62,6 +83,7 @@
     const seen = new IntersectionObserver((es) => { es.forEach((e) => { e.target.area = e.intersectionRatio; e.target.shown = e.intersectionRatio >= .12; }); sync(); }, { threshold: [0, .12, .3, .5, .7, .9] });
     videos.forEach((v) => { if (!lite) near.observe(v); seen.observe(v); }); /* hafif modda video ancak oynayacağı an iner */
   };
+  if (lite) goLite();
   if (document.readyState === 'complete') watch(); else addEventListener('load', watch);
   /* Ekran kartı zayıfsa da aynısı: açılıştan sonra 2,5 saniye boyunca 40 karenin altında kalan sayfa hafifler */
   if (!lite) addEventListener('load', () => setTimeout(() => {
@@ -70,7 +92,7 @@
       if (document.hidden || !document.hasFocus() || !motion) return; /* arkadaki pencere zaten yavaşlatılır, yanıltır */
       if (!t0) t0 = t; else n += 1;
       if (t - t0 < 2500) requestAnimationFrame(count);
-      else if (n / ((t - t0) / 1000) < 40) { lite = true; root.classList.add('lite'); sync(); }
+      else if (n / ((t - t0) / 1000) < 40) { goLite(); sync(); }
     };
     requestAnimationFrame(count);
   }, 1500));
@@ -81,7 +103,6 @@
     moving = setTimeout(() => { moving = 0; sync(); }, 160);
     if (first) sync();
   }, { passive: true });
-  setInterval(() => { if (lite && motion && !document.hidden) { turn += 1; sync(); } }, 5000);
 
   /* ---------- Bütün hareketi durduran tek düğme ---------- */
   const still = document.querySelector('.still');
