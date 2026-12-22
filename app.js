@@ -5,6 +5,7 @@
   const $ = (s, el = document) => [...el.querySelectorAll(s)];
   const store = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch (e) { return null; } };
   const wide = matchMedia('(min-width: 760px)');
+  const sharp = matchMedia('(min-width:1180px), (min-width:760px) and (min-resolution:1.5dppx)'); /* index.html'deki panel resimleriyle aynı koşul */
   const videos = $('video');
 
   /* ---------- Donanım ivmesi kapalıysa sayfa hafif çalışır ---------- */
@@ -34,10 +35,10 @@
   let motion = store('motion') !== 'off' && !(navigator.connection && navigator.connection.saveData);
   const panel = (v) => !!v.closest('.panels');
   const pick = (v) => {
-    const big = panel(v) ? innerWidth >= 1180 && !lite : wide.matches;
+    const big = (panel(v) ? sharp : wide).matches;
     return (big ? v.dataset.w : v.dataset.t).replace('{lang}', root.lang);
   };
-  let turn = 0;
+  let turn = 0, moving = 0;
   /* Hafif modda aynı anda tek video oynar: ekranı en çok dolduran bölüm, ilk ekrandaysa sırayla bir panel */
   const single = () => {
     const best = videos.filter((v) => !panel(v)).reduce((m, v) => ((v.area || 0) > (m ? m.area : 0) ? v : m), null);
@@ -47,7 +48,7 @@
   const sync = () => {
     const one = lite ? single() : null;
     videos.forEach((v) => {
-      if (motion && v.shown && (!lite || v === one)) {
+      if (motion && !moving && v.shown && (!lite || v === one)) {
         if (!v.src) v.src = pick(v);
         if (v.paused) { const p = v.play(); if (p) p.catch(() => {}); }
       } else if (!v.paused) v.pause();
@@ -59,7 +60,7 @@
       if (isIntersecting && motion) { if (!v.src) { v.preload = 'auto'; v.src = pick(v); } io.unobserve(v); }
     }), { rootMargin: '25% 0px' });
     const seen = new IntersectionObserver((es) => { es.forEach((e) => { e.target.area = e.intersectionRatio; e.target.shown = e.intersectionRatio >= .12; }); sync(); }, { threshold: [0, .12, .3, .5, .7, .9] });
-    videos.forEach((v) => { near.observe(v); seen.observe(v); });
+    videos.forEach((v) => { if (!lite) near.observe(v); seen.observe(v); }); /* hafif modda video ancak oynayacağı an iner */
   };
   if (document.readyState === 'complete') watch(); else addEventListener('load', watch);
   /* Ekran kartı zayıfsa da aynısı: açılıştan sonra 2,5 saniye boyunca 40 karenin altında kalan sayfa hafifler */
@@ -73,6 +74,13 @@
     };
     requestAnimationFrame(count);
   }, 1500));
+  /* Hafif modda sayfa kayarken video bekler, kaydırma bitince sürer */
+  addEventListener('scroll', () => {
+    if (!lite) return;
+    const first = !moving; clearTimeout(moving);
+    moving = setTimeout(() => { moving = 0; sync(); }, 160);
+    if (first) sync();
+  }, { passive: true });
   setInterval(() => { if (lite && motion && !document.hidden) { turn += 1; sync(); } }, 5000);
 
   /* ---------- Bütün hareketi durduran tek düğme ---------- */
