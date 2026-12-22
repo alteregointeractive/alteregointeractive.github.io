@@ -9,21 +9,24 @@
 @font-face { font-family: "Ptyps Pixel"; src: url(assets/fonts/ptyps-pixel.woff2) format("woff2"); font-display: swap; }
 
 :root {
-  --night: #0f0c17;
-  --raised: #221a35;
-  --raised-2: #31264b;
-  --text: #ece6f3;
-  --soft: #bdb1cf;
-  --gold: #ffd68c;
-  --red: #c8243f;
-  --blurple: #5562ea;
+  --night: #110d1b;
+  --raised: #1f1a2d;
+  --raised-2: #2e2740;
+  --text: #efeaf2;
+  --soft: #b8afc4;
+  --gold: #f1cc87;
+  --gold-2: #dcb26a;
+  --ivory: #f3ebdd;
+  /* Bütün bölümler aynı geceyi paylaşır, renk yalnızca oyunların kendisinden gelir */
+  --g: var(--night);
+  --g2: #2a2240;
   --k: .178;
   --pad: 20px;
   color-scheme: dark;
 }
 
 * { box-sizing: border-box; margin: 0; }
-html { scroll-behavior: smooth; background: var(--night); overflow-x: clip; -webkit-text-size-adjust: 100%; scrollbar-color: #4a3b6b var(--night); }
+html { scroll-behavior: smooth; background: var(--night); overflow-x: clip; -webkit-text-size-adjust: 100%; scrollbar-color: #3b3350 var(--night); }
 body { font: 400 1.125rem/1.5 "Alegreya Sans", sans-serif; color: var(--text); }
 img, video { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
@@ -67,62 +70,30 @@ svg { width: 1.5rem; height: 1.5rem; fill: currentColor; flex: none; }
 .link b { font-size: 1.1875rem; }
 .link .hint { margin-left: auto; font-size: 1rem; }
 .link svg { transition: transform .35s cubic-bezier(.16, 1, .3, 1); }
-.link-discord, .link-itch { grid-column: 1 / -1; color: #fff; }
-.link-discord::before { background: var(--blurple); }
-.link-itch::before { background: var(--red); }
+.link-discord, .link-itch { grid-column: 1 / -1; color: var(--night); }
+.link-discord::before { background: var(--gold); }
+.link-itch::before { background: var(--ivory); }
 .link:active::before { background: var(--raised-2); }
-.link-discord:active::before { background: #3f4bc9; }
-.link-itch:active::before { background: #a5162f; }
+.link-discord:active::before { background: var(--gold-2); }
+.link-itch:active::before { background: #dcd1bd; }
 
 /* Arkadaki katedral: Shadeleash'in ikinci katı, pencereleri yanıyor */
-.spire { position: absolute; inset: 0 0 auto; height: 100svh; z-index: -1; background: url(assets/cathedral.webp) 30% 100% / auto 230px no-repeat, radial-gradient(90% 50% at 50% 100%, #3a2374, transparent); }
+.spire { position: absolute; inset: 0 0 auto; height: 100svh; z-index: -1; background: url(assets/cathedral.webp) 30% 100% / auto 230px no-repeat, radial-gradient(90% 50% at 50% 100%, #2c2346, transparent); }
 .spire i { position: absolute; inset: 0; background: url(assets/cathedral-lights.webp) 30% 100% / auto 230px no-repeat; animation: candle 5s steps(9) infinite; }
 
 /* ---------- Canlı oyun panelleri ---------- */
 .panels { --h: clamp(130px, 26vh, 190px); --s: calc(var(--h) * var(--k)); position: relative; display: flex; height: var(--h); overflow: hidden; }
-.fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .panel {
-  position: relative; flex: 1 1 0; min-width: 0; container-type: size; background: var(--night);
+  position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; background: var(--night);
   margin-left: calc(var(--s) * -1 + 3px);
   clip-path: polygon(var(--s) 0, 100% 0, calc(100% - var(--s)) 100%, 0 100%);
 }
 .panel:first-child { flex-grow: 1.35; margin-left: calc(var(--s) * -1); }
 .p-ptyps { margin-right: calc(var(--s) * -1); }
-.name { display: none; }
-
-.stage { position: absolute; left: 50%; top: 50%; width: max(100cqw, 90cqh); height: max(100cqh, 111.2cqw); transform: translate(-50%, -50%); }
-.ly { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; translate: calc(var(--px, 0) * var(--d, 0) * 1px) calc(var(--py, 0) * var(--d, 0) * .5px); }
-.far { --d: -9; scale: 1.08; }
-
-.beast, .eyes { --d: 5; transform-origin: 50% 92%; animation: breathe 5.2s ease-in-out infinite; }
-.eyes { mix-blend-mode: screen; background: radial-gradient(circle at 49.1% 38.9%, #ff2a5e, transparent 5%), radial-gradient(circle at 52.9% 37.8%, #ff2a5e, transparent 5%), radial-gradient(circle at 51% 38.4%, rgb(255 40 100 / .75), transparent 16%); animation: breathe 5.2s ease-in-out infinite, glare 4s steps(12) infinite; }
-.floor { --d: 9; scale: 1.05; }
-.knight { --d: 14; transform-origin: 46.6% 94%; animation: paper 2.8s ease-in-out infinite; }
-
-.orc { --d: 12; transform-origin: 40% 97%; animation: lumber 3.8s ease-in-out infinite; }
-.heat { mix-blend-mode: screen; background: radial-gradient(60% 46% at 52% 78%, rgb(255 120 20 / .75), transparent); animation: candle 1.7s steps(10) infinite; }
-.heat.front { background: linear-gradient(to top, rgb(255 96 10 / .5), transparent 42%); }
-
-.alien { --d: 12; left: 25%; width: 53.34%; }
-
-.p-keske .stage { animation: quake 9s linear infinite; }
-.hall { right: auto; width: 512.5%; background: url(assets/hero/keske-wall.webp) 0 0 / 50% 100%; animation: hall 4.4s linear infinite; }
-.runner { --d: 8; inset: auto auto 9% 5%; width: 85.6%; height: 77%; background: url(assets/hero/keske-run.png) 0 0 / 800% 100%; image-rendering: pixelated; animation: run .84s steps(8) infinite; }
-.beam { --d: 8; left: 58%; top: 17%; width: 70%; height: 52%; mix-blend-mode: soft-light; background: linear-gradient(90deg, #fff6d0, rgb(255 226 150 / .6) 40%, transparent); clip-path: polygon(0 47%, 100% 0, 100% 100%, 0 55%); transform-origin: 0 50%; animation: beam .84s ease-in-out infinite; }
-.p-keske::after { content: ""; position: absolute; inset: 0; background: radial-gradient(75% 75% at 62% 45%, transparent 30%, rgb(8 10 28 / .85)); }
-
-.p-ptyps .far { transform-origin: 50% 80%; animation: sail 8s ease-in-out infinite; scale: 1.14; }
-
-@keyframes breathe { 50% { transform: translateY(-.7%) scale(1.016, 1.03) rotate(.5deg); } }
-@keyframes paper { 0%, 100% { transform: rotate(-1.3deg); } 50% { transform: rotate(1.3deg) scaleY(.982); } }
-@keyframes lumber { 0%, 100% { transform: rotate(-1.5deg) translateX(-1.2%); } 25%, 75% { transform: translateY(-.9%); } 50% { transform: rotate(1.5deg) translateX(1.2%); } }
-@keyframes glare { 0%, 100% { opacity: .75; } 45% { opacity: 1; } 50% { opacity: .35; } 55% { opacity: 1; } }
+.panel video { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @keyframes candle { 0%, 100% { opacity: .8; } 20% { opacity: 1; } 35% { opacity: .62; } 60% { opacity: .95; } 80% { opacity: .7; } }
-@keyframes hall { to { transform: translateX(-50%); } }
-@keyframes run { to { background-position-x: 114.2857%; } }
-@keyframes beam { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(4deg); } }
-@keyframes sail { 0%, 100% { transform: rotate(-1deg); } 50% { transform: rotate(1deg) translateY(-1%); } }
-@keyframes quake { 0%, 86%, 96%, 100% { margin: 0; } 87%, 91%, 95% { margin: -1.2% 0 0 1.4%; } 89%, 93% { margin: 1.2% 0 0 -1.4%; } }
+@keyframes paper { 0%, 100% { transform: rotate(-1.3deg); } 50% { transform: rotate(1.3deg) scaleY(.982); } }
 
 /* Telefonda paneller başlığın üstünde durur */
 body { display: flex; flex-direction: column; position: relative; isolation: isolate; }
@@ -134,7 +105,7 @@ body { display: flex; flex-direction: column; position: relative; isolation: iso
 .fact, .status { font-weight: 700; }
 .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; padding-top: 8px; }
 .btn {
-  --b: var(--red); --bh: #a5162f; --c: #fff;
+  --b: var(--gold); --bh: var(--gold-2); --c: var(--night);
   position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center;
   min-height: 52px; padding: 0 28px; margin-left: 5px; color: var(--c);
   font-weight: 700; font-size: 1.1875rem; text-decoration: none;
@@ -148,43 +119,38 @@ main { padding-top: 34px; }
 .game { --cut: 9vw; position: relative; isolation: isolate; }
 .game + .game, .send + .game { margin-top: calc(var(--cut) * -1); }
 .game { scroll-margin-top: 50px; }
-.game::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: var(--a); clip-path: polygon(0 var(--cut), 100% 0, 100% 3px, 0 calc(var(--cut) + 3px)); }
-.world { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: radial-gradient(120% 60% at 50% 100%, var(--g2), transparent), var(--g); clip-path: polygon(0 var(--cut), 100% 0, 100% 100%, 0 100%); }
+/* Eğik geçiş: köşeden köşeye tek renk geçişi. Kırpma kullanılmaz, çünkü video her karesinde yeniden kırpılır. */
+.game::before { content: ""; position: absolute; inset: 0 0 auto; height: var(--cut); pointer-events: none; background: linear-gradient(to bottom right, var(--g) calc(50% - 1px), var(--gold) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + 1px)); }
+.world { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: radial-gradient(85% 24% at 50% 74%, var(--g2), transparent), var(--g); }
+/* İlk oyun, arkasındaki katedralin üstüne biner: köşesi saydam kalmalı */
+.g-shadeleash::before { background: linear-gradient(to bottom right, transparent calc(50% - 1px), var(--gold) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + 1px)); }
+.g-shadeleash .world { clip-path: polygon(0 var(--cut), 100% 0, 100% 100%, 0 100%); }
 .world img, .world video { position: absolute; left: 0; top: 0; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
 .world video { opacity: 0; transition: opacity .5s; }
 .world video.on { opacity: 1; }
+/* Video oynarken alttaki resim çizilmez */
+.world:has(video.on) img { visibility: hidden; transition: visibility 0s .6s; }
 .world::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 62vw, var(--g) 124vw, transparent 160vw); }
 .game .copy { padding: 86vw var(--pad) calc(var(--cut) + 34px); }
 .game h2 { text-wrap: balance; }
 .g-furnace h2, .g-xeno h2, .g-ptyps h2 { text-shadow: 2px 0 1px var(--g), -2px 0 1px var(--g), 0 2px 1px var(--g), 0 -2px 1px var(--g), 0 0 6px var(--g), 0 0 14px var(--g), 0 0 30px var(--g); }
 
-.g-shadeleash { --g: #140b2a; --g2: #3b2080; --a: #b080ff; }
 .g-shadeleash h2 img { width: 250px; filter: drop-shadow(0 0 3px var(--g)) drop-shadow(0 0 5px var(--g)) drop-shadow(0 4px 18px var(--g)); }
-.g-shadeleash .fact { color: var(--gold); }
-.g-furnace { --g: #210b04; --g2: #7d2606; --a: #ff9634; }
-.g-furnace h2 { font: 400 3.25rem/.92 "Pirata One", serif; color: #ffb655; }
-.g-furnace h2 span { display: block; font-size: .62em; line-height: 1.1; color: #fff1dc; }
-.g-furnace .btn { --b: #ffb655; --bh: #f59a25; --c: #2c0c02; }
-.g-xeno { --g: #021b21; --g2: #06606a; --a: #46f0dc; }
-.g-xeno h2 { font: 400 3.25rem/1.05 Anton, sans-serif; color: #46f0dc; text-transform: uppercase; letter-spacing: .01em; }
-.g-xeno .btn { --b: #46f0dc; --bh: #1fd0bb; --c: #04292d; }
-.g-keske { --g: #0f1424; --g2: #34436e; --a: #96b0e2; }
+.g-shadeleash .fact, .g-xeno .fact, .status { color: var(--gold); }
+.g-furnace h2, .g-xeno h2, .g-ptyps h2 { color: var(--ivory); }
+.g-furnace h2 { font: 400 3.25rem/.92 "Pirata One", serif; }
+.g-furnace h2 span { display: block; font-size: .62em; line-height: 1.1; }
+.g-xeno h2 { font: 400 3.25rem/1.05 Anton, sans-serif; text-transform: uppercase; letter-spacing: .01em; }
 .g-keske h2 img { width: 238px; image-rendering: pixelated; }
-.g-keske .btn { --b: #f0dcb4; --bh: #dcc290; --c: #2a1a14; }
-.g-ptyps { --g: #1c0b10; --g2: #7a3826; --a: #f0a070; }
-.g-ptyps h2 { font: 400 2rem/1.15 "Ptyps Pixel", monospace; max-width: 13em; color: #ffc79f; }
-.g-ptyps .status { color: #ffc79f; }
-.g-ptyps .btn { --b: #f0a070; --bh: #dd8450; --c: #2a1016; }
+.g-ptyps h2 { font: 400 2rem/1.15 "Ptyps Pixel", monospace; max-width: 13em; }
 
 /* ---------- Telefondan kendine gönder ---------- */
-.send { position: relative; padding: 34px var(--pad) calc(9vw + 34px); background: url(assets/floor.webp) 50% 100% / 900px auto no-repeat; }
-.send .btn { --b: var(--gold); --bh: #f0bf66; --c: var(--night); margin-top: 16px; }
+.send { position: relative; padding: 34px var(--pad) calc(9vw + 34px); background: linear-gradient(transparent 40%, var(--g) 92%), url(assets/floor.webp) 50% 100% / 900px auto no-repeat; }
+.send .btn { margin-top: 16px; }
 .said { margin-top: 10px; min-height: 1.5em; color: var(--gold); overflow-wrap: anywhere; }
 
 /* ---------- Discord: Shadeleash'in ana menüsü, menü yerine davet ---------- */
-.join { --g: #0d0820; --g2: #38218a; --a: #a9b3ff; }
 .join h2 { font: 700 2rem/1.15 Cinzel, serif; }
-.join .btn { --b: var(--blurple); --bh: #3f4bc9; }
 /* Telefonda sahne düşmanlardan şövalyeye doğru ağır ağır kayar */
 .join .world img, .join .world video { width: 222vw; max-width: none; height: 125vw; aspect-ratio: auto; animation: pan 15s ease-in-out infinite alternate; }
 @keyframes pan { 0%, 12% { transform: translateX(-2vw); } 88%, 100% { transform: translateX(-118vw); } }
@@ -192,8 +158,8 @@ main { padding-top: 34px; }
 .join .world::after { background: linear-gradient(to bottom, transparent 98vw, var(--g) 124vw, transparent 170vw); }
 .join figure { display: flex; align-items: flex-end; gap: 4px; padding: 0 var(--pad); }
 .join figure img { width: 158px; flex: none; margin-left: -8px; transform-origin: 50% 100%; animation: paper 3.6s ease-in-out infinite; }
-.join blockquote { position: relative; order: 1; margin-bottom: 74px; padding: 12px 14px; background: #fff; color: #1d2266; font-weight: 700; line-height: 1.3; border-radius: 14px; }
-.join blockquote::after { content: ""; position: absolute; left: -12px; bottom: 16px; border: 7px solid transparent; border-right-color: #fff; border-bottom-color: #fff; }
+.join blockquote { position: relative; order: 1; margin-bottom: 74px; padding: 12px 14px; background: var(--ivory); color: var(--night); font-weight: 700; line-height: 1.3; border-radius: 14px; }
+.join blockquote::after { content: ""; position: absolute; left: -12px; bottom: 16px; border: 7px solid transparent; border-right-color: var(--ivory); border-bottom-color: var(--ivory); }
 
 footer { position: relative; padding: 28px var(--pad) calc(28px + env(safe-area-inset-bottom)); color: var(--soft); background: var(--night); }
 .foot-links { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 4px 12px; margin-bottom: 20px; }
@@ -202,8 +168,8 @@ footer { position: relative; padding: 28px var(--pad) calc(28px + env(safe-area-
 
 @media (hover: hover) {
   .link:hover::before { background: var(--raised-2); }
-  .link-discord:hover::before { background: #3f4bc9; }
-  .link-itch:hover::before { background: #a5162f; }
+  .link-discord:hover::before { background: var(--gold-2); }
+  .link-itch:hover::before { background: #dcd1bd; }
   .link:hover svg { transform: scale(1.25) rotate(-8deg); }
   .btn:hover::before { background: var(--bh); }
   .more:hover, .foot-links a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
@@ -222,29 +188,25 @@ footer { position: relative; padding: 28px var(--pad) calc(28px + env(safe-area-
   .game { --cut: 5.5vw; }
   .game { min-height: 88vh; display: flex; align-items: flex-end; }
   .world img, .world video { height: 100%; aspect-ratio: auto; }
-  .world::after { background: linear-gradient(to top, var(--g) 5%, color-mix(in srgb, var(--g) 78%, transparent) 26%, transparent 64%), linear-gradient(to right, color-mix(in srgb, var(--g) 80%, transparent), transparent 56%); }
-  .flip .world::after { background: linear-gradient(to top, var(--g) 5%, color-mix(in srgb, var(--g) 78%, transparent) 26%, transparent 64%), linear-gradient(to left, color-mix(in srgb, var(--g) 80%, transparent), transparent 56%); }
+  .world::after { background: linear-gradient(to top, var(--g) 10%, color-mix(in srgb, var(--g) 74%, transparent) 29%, transparent 64%), linear-gradient(to right, color-mix(in srgb, var(--g) 80%, transparent), transparent 56%); }
+  .flip .world::after { background: linear-gradient(to top, var(--g) 10%, color-mix(in srgb, var(--g) 74%, transparent) 29%, transparent 64%), linear-gradient(to left, color-mix(in srgb, var(--g) 80%, transparent), transparent 56%); }
   .game .copy { max-width: 560px; padding: 40vh 0 calc(var(--cut) + 5vh) var(--pad); }
   .game.flip .copy { margin-left: auto; padding: 40vh var(--pad) calc(var(--cut) + 5vh) 0; max-width: 520px; }
   .g-shadeleash h2 img { width: 330px; }
   .g-furnace h2, .g-xeno h2 { font-size: 4.5rem; }
   .g-keske h2 img { width: 294px; }
   .g-ptyps h2 { font-size: 2.375rem; }
-  .send { padding-bottom: calc(5.5vw + 40px); background-size: 1600px auto; }
-  /* Gemi dikey çekildi: solda durur, gün batımı sağa doğru uzar */
-  .g-ptyps .world { background: linear-gradient(#554969, #6d5367 15%, #916260 32%, #a06a50 46%, #4d2a29 70%, var(--g)); }
-  .g-ptyps .world img, .g-ptyps .world video { width: auto; aspect-ratio: 4 / 5; -webkit-mask-image: linear-gradient(to right, #000 58%, transparent 98%); mask-image: linear-gradient(to right, #000 58%, transparent 98%); }
-  .g-ptyps .world:has(video.on) img { opacity: 0; transition: opacity .5s; }
-  .g-ptyps.flip .world::after { background: linear-gradient(to top, var(--g) 3%, transparent 46%), linear-gradient(to left, rgb(28 11 16 / .74), transparent 58%); }
+  .send { padding-bottom: calc(5.5vw + 40px); background-size: auto, 1600px auto; }
+  .g-ptyps.flip .world::after { background: linear-gradient(to top, var(--g) 9%, color-mix(in srgb, var(--g) 40%, transparent) 24%, transparent 44%), linear-gradient(to left, color-mix(in srgb, var(--g) 82%, transparent) 14%, transparent 60%); }
   .join { min-height: 92vh; }
   .join .world img, .join .world video { width: 100%; height: 100%; object-position: 50% 0; animation: none; }
-  .join .world::after { background: radial-gradient(62% 62% at 14% 96%, rgb(13 8 32 / .9) 30%, transparent), linear-gradient(to top, var(--g) 1%, transparent 26%); }
+  .join .world::after { background: radial-gradient(62% 62% at 14% 96%, rgb(17 13 27 / .92) 30%, transparent), linear-gradient(to top, var(--g) 1%, transparent 26%); }
   .join .copy { max-width: 520px; padding-top: 40vh; padding-bottom: 5vh; }
   .join h2 { font-size: 2.75rem; }
   .join figure { position: absolute; right: 0; bottom: 0; flex-direction: column; align-items: center; gap: 0; width: 210px; padding: 0; }
   .join figure img { width: 180px; margin: 0; }
   .join blockquote { order: 0; margin: 0 0 12px; }
-  .join blockquote::after { left: 50%; bottom: -13px; border-color: #fff transparent transparent #fff; }
+  .join blockquote::after { left: 50%; bottom: -13px; border-color: var(--ivory) transparent transparent var(--ivory); }
 }
 
 /* ---------- Bilgisayar: linkler solda sabit, oyunlar sağda akar ---------- */
@@ -252,8 +214,8 @@ footer { position: relative; padding: 28px var(--pad) calc(28px + env(safe-area-
   :root { --w: clamp(400px, 31vw, 480px); --vs: calc(100vh * var(--k)); }
   body { display: block; }
   .hub { display: block; position: fixed; inset: 0 auto 0 0; width: var(--w); z-index: 10; isolation: isolate; padding: clamp(24px, 4.4vh, 44px) 0 0 var(--pad); background: var(--gold); clip-path: polygon(0 0, 100% 0, calc(100% - var(--vs)) 100%, 0 100%); }
-  .hub::before { content: ""; position: absolute; inset: 0 3px 0 0; z-index: -2; background: linear-gradient(var(--night) 45%, #1d1140); clip-path: polygon(0 0, 100% 0, calc(100% - var(--vs)) 100%, 0 100%); }
-  .spire { inset: auto 3px 0 0; height: 52vh; background: url(assets/cathedral.webp) 0 calc(100% - 50px) / auto 25vh no-repeat, linear-gradient(transparent calc(100% - 52px), #140e26 calc(100% - 52px)), radial-gradient(95% 62% at 42% 82%, #5a33bd, transparent); clip-path: polygon(0 0, 100% 0, calc(100% - .52 * var(--vs)) 100%, 0 100%); }
+  .hub::before { content: ""; position: absolute; inset: 0 3px 0 0; z-index: -2; background: linear-gradient(var(--night) 45%, #181226); clip-path: polygon(0 0, 100% 0, calc(100% - var(--vs)) 100%, 0 100%); }
+  .spire { inset: auto 3px 0 0; height: 52vh; background: url(assets/cathedral.webp) 0 calc(100% - 50px) / auto 25vh no-repeat, linear-gradient(transparent calc(100% - 52px), #120e1d calc(100% - 52px)), radial-gradient(95% 62% at 42% 82%, #3a2e5c, transparent); clip-path: polygon(0 0, 100% 0, calc(100% - .52 * var(--vs)) 100%, 0 100%); }
   .spire i { background: url(assets/cathedral-lights.webp) 0 calc(100% - 50px) / auto 25vh no-repeat; }
   .hub-top { display: block; position: static; height: auto; padding: 0; background: none; }
   .brand { gap: 16px; width: fit-content; }
@@ -274,17 +236,10 @@ footer { position: relative; padding: 28px var(--pad) calc(28px + env(safe-area-
   .panel { transition: flex-grow .7s cubic-bezier(.16, 1, .3, 1); margin-left: calc(var(--s) * -1 + 4px); }
   .panel:first-child { flex-grow: 1.5; margin-left: 0; }
   .p-ptyps { margin-right: 0; clip-path: polygon(var(--s) 0, 100% 0, 100% 100%, 0 100%); }
-  .orc { scale: .8; }
-  .alien { scale: .94; }
-  .runner { inset: auto auto 13% 17%; width: 62%; height: 55.8%; }
-  .beam { left: 55%; top: 32%; width: 55%; height: 40%; }
-  .name { display: block; position: absolute; inset: auto 0 0; z-index: 2; padding: 120px calc(var(--s) + 8px) calc(4.4vw + 18px) 26px; background: linear-gradient(transparent, rgb(15 12 23 / .9) 78%); font: 700 1.375rem/1.1 Cinzel, serif; color: #fff; }
-  .p-furnace .name { font: 400 1.75rem/.95 "Pirata One", serif; color: #ffb655; }
-  .p-xeno .name { font: 400 1.625rem/1.05 Anton, sans-serif; text-transform: uppercase; color: #46f0dc; }
-  .p-keske .name { color: #f0dcb4; }
-  .p-ptyps .name { padding-right: 16px; font: 400 1.125rem/1.2 "Ptyps Pixel", monospace; color: #ffd9bd; }
+  .name { inset: auto 0 0; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; z-index: 2; padding: 120px calc(var(--s) + 8px) calc(4.4vw + 18px) 26px; background: linear-gradient(transparent, rgb(17 13 27 / .88) 62%, var(--g) 90%); font: 700 1.375rem/1.1 Cinzel, serif; color: var(--ivory); }
+  .p-ptyps .name { padding-right: 16px; }
   .p-ptyps i { font-style: normal; }
-  .p-ptyps small { display: block; margin-top: 8px; font: 700 1rem/1.2 "Alegreya Sans", sans-serif; color: #fff; }
+  .p-ptyps small { display: block; margin-top: 8px; font: 700 1rem/1.2 "Alegreya Sans", sans-serif; color: var(--gold); }
   .panel::before { content: ""; position: absolute; inset: 0; z-index: 1; background: rgb(12 8 24 / .5); opacity: 0; transition: opacity .4s; pointer-events: none; }
   .panels:hover .panel:not(:hover)::before { opacity: 1; }
   .panel:hover, .panel:focus-visible { flex-grow: 2.1; }
@@ -294,6 +249,8 @@ footer { position: relative; padding: 28px var(--pad) calc(28px + env(safe-area-
 
   main, footer { margin-left: calc(var(--w) - var(--vs)); --in: calc(var(--vs) + 44px); }
   main { padding: 0; }
+  .g-shadeleash::before { background: linear-gradient(to bottom right, var(--g) calc(50% - 1px), var(--gold) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + 1px)); }
+  .g-shadeleash .world { clip-path: none; }
   .game { --cut: 4.4vw; }
   .game { min-height: max(86vh, 600px); margin-top: calc(var(--cut) * -1); scroll-margin-top: 0; }
   .game .copy { max-width: calc(var(--in) + 500px); padding-left: var(--in); }
@@ -319,8 +276,11 @@ footer { position: relative; padding: 28px var(--pad) calc(28px + env(safe-area-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .panel, .link svg, .world video { transition: none; }
-  .p-keske .stage { animation: none; }
   .join .world img, .join .world video { animation: none; transform: translateX(-118vw); }
   @media (min-width: 760px) { .join .world img, .join .world video { transform: none; } }
 }
 .motion-off *, .motion-off *::before, .motion-off *::after { animation-play-state: paused !important; }
+
+/* ---------- Donanım ivmesi kapalı tarayıcı: her karede yeniden çizilen ne varsa çıkar ---------- */
+.lite .panel, .lite .link svg, .lite .world video, .lite .panel::before { transition: none; }
+.lite .spire i, .lite .join figure img, .lite .panel, .lite .game .world img, .lite .game .world video { animation: none; }
