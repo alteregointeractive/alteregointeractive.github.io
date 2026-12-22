@@ -2,461 +2,210 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Alter Ego Interactive</title>
-  <meta name="description" content="We make the games we want to play. Play GET IN THE F*CKING FURNACE, Keşke, and Xeno Cards free in your browser & on PC.">
-  <meta name="theme-color" content="#08080a">
+  <meta name="description" content="We make the games we want to play. Shadeleash, GET IN THE F*CKING FURNACE, XENO Cards and Keşke are free on itch.io. Join our Discord.">
+  <meta name="theme-color" content="#0f0c17">
+  <link rel="canonical" href="https://alteregointeractive.github.io/">
   <link rel="icon" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-
-  <!-- Open Graph / Social Card -->
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Alter Ego Interactive">
   <meta property="og:url" content="https://alteregointeractive.github.io/">
   <meta property="og:title" content="Alter Ego Interactive">
-  <meta property="og:description" content="We make the games we want to play. GET IN THE F*CKING FURNACE, Keşke, and Xeno Cards free on itch.io.">
-  <meta property="og:image" content="https://alteregointeractive.github.io/og.jpg">
+  <meta property="og:description" content="We make the games we want to play. All our games, Discord and socials in one place.">
+  <meta property="og:image" content="https://alteregointeractive.github.io/og.jpg?v=6">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-
-  <!-- Typography: Cinzel (studio serif) + Plus Jakarta Sans + JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="styles.css?v=5">
+  <meta name="twitter:site" content="@MadeByAlterEgo">
+  <link rel="preload" href="assets/fonts/cinzel-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/alegreya-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    /* Dil, sayfa çizilmeden seçilir: ?lang=tr > son seçim > tarayıcı dili */
+    (function () {
+      var d = document.documentElement, l;
+      try { l = new URLSearchParams(location.search).get('lang') || localStorage.getItem('lang'); } catch (e) {}
+      if (l !== 'tr' && l !== 'en') l = /^tr/i.test(navigator.language || '') ? 'tr' : 'en';
+      d.lang = l; d.classList.add('js');
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css?v=21">
 </head>
 <body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-discord" viewBox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></symbol><symbol id="i-itch" viewBox="0 0 24 24"><path d="M3.13 1.338C2.08 1.96.02 4.328 0 4.95v1.03c0 1.303 1.22 2.45 2.325 2.45 1.33 0 2.436-1.102 2.436-2.41 0 1.308 1.07 2.41 2.4 2.41 1.328 0 2.362-1.102 2.362-2.41 0 1.308 1.137 2.41 2.466 2.41h.024c1.33 0 2.466-1.102 2.466-2.41 0 1.308 1.034 2.41 2.363 2.41 1.33 0 2.4-1.102 2.4-2.41 0 1.308 1.106 2.41 2.435 2.41C22.78 8.43 24 7.282 24 5.98V4.95c-.02-.62-2.082-2.99-3.13-3.612-3.253-.114-5.508-.134-8.87-.133-3.362 0-7.945.053-8.87.133zm6.376 6.477a2.74 2.74 0 0 1-.468.602c-.5.49-1.19.795-1.947.795a2.786 2.786 0 0 1-1.95-.795c-.182-.178-.32-.37-.446-.59-.127.222-.303.412-.486.59a2.788 2.788 0 0 1-1.95.795c-.092 0-.187-.025-.264-.052-.107 1.113-.152 2.176-.168 2.95v.005l-.006 1.167c.02 2.334-.23 7.564 1.03 8.85 1.952.454 5.545.662 9.15.663 3.605 0 7.198-.21 9.15-.664 1.26-1.284 1.01-6.514 1.03-8.848l-.006-1.167v-.004c-.016-.775-.06-1.838-.168-2.95-.077.026-.172.052-.263.052a2.788 2.788 0 0 1-1.95-.795c-.184-.178-.36-.368-.486-.59-.127.22-.265.412-.447.59a2.786 2.786 0 0 1-1.95.794c-.76 0-1.446-.303-1.948-.793a2.74 2.74 0 0 1-.468-.602 2.738 2.738 0 0 1-.463.602 2.787 2.787 0 0 1-1.95.794h-.16a2.787 2.787 0 0 1-1.95-.793 2.738 2.738 0 0 1-.464-.602zm-2.004 2.59v.002c.795.002 1.5 0 2.373.953.687-.072 1.406-.108 2.125-.107.72 0 1.438.035 2.125.107.873-.953 1.578-.95 2.372-.953.376 0 1.876 0 2.92 2.934l1.123 4.028c.832 2.995-.266 3.068-1.636 3.07-2.03-.075-3.156-1.55-3.156-3.025-1.124.184-2.436.276-3.748.277-1.312 0-2.624-.093-3.748-.277 0 1.475-1.125 2.95-3.156 3.026-1.37-.004-2.468-.077-1.636-3.072l1.122-4.027c1.045-2.934 2.545-2.934 2.92-2.934zM12 12.714c-.002.002-2.14 1.964-2.523 2.662l1.4-.056v1.22c0 .056.56.033 1.123.007.562.026 1.124.05 1.124-.008v-1.22l1.4.055C14.138 14.677 12 12.713 12 12.713z"/></symbol><symbol id="i-youtube" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></symbol><symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></symbol><symbol id="i-instagram" viewBox="0 0 24 24"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol></svg>
+<a class="skip" href="#games"><span lang="tr">Oyunlara geç</span><span lang="en">Skip to games</span></a>
 
-  <!-- Atmospheric Layers -->
-  <div class="ambient-bg" aria-hidden="true"></div>
-  <canvas id="ember-canvas" aria-hidden="true"></canvas>
-  <div class="grain-overlay" aria-hidden="true"></div>
-
-  <!-- Sticky Glass Navigation -->
-  <div class="topbar-shell">
-    <nav class="topbar" aria-label="Primary">
-      <a class="brand-mini" href="#top">
-        <img class="brand-mini-mark" src="assets/favicon.png" alt="" width="26" height="26">
-        <span class="brand-mini-name">ALTER EGO</span>
-      </a>
-
-      <div class="nav-links">
-        <a href="#featured" data-i18n="navGames">Games</a>
-        <a href="#studio" data-i18n="navStudio">Studio</a>
-        <a href="#channels" data-i18n="navFollow">Channels</a>
-      </div>
-
-      <div class="lang-switch" role="group" aria-label="Language Switcher">
-        <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
-        <button type="button" class="lang-btn" data-lang="tr" aria-pressed="false">TR</button>
-      </div>
-    </nav>
-  </div>
-
-  <div class="wrap">
-
-    <!-- ================================================================
-         CINEMATIC STUDIO HERO
-         ================================================================ -->
-    <header class="hero">
-      <div class="hero-frame">
-        <div class="hero-eyebrow" data-i18n="heroEyebrow">INDEPENDENT GAME STUDIO</div>
-
-        <div class="logo-stage">
-          <div class="logo-aura" aria-hidden="true"></div>
-          <img class="hero-logo" src="assets/logo.png" alt="Alter Ego Interactive" width="480" height="653">
-        </div>
-
-        <h1 class="hero-headline" data-i18n-html="heroHeadline">
-          We make the <span class="accent">games we want to play.</span>
-        </h1>
-
-        <div class="hero-actions">
-          <a class="btn btn-ember" href="https://alteregointeractive.itch.io/get-in-the-fcking-furnace" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 2c.5 4-2.5 6.5-2.5 9.5A4.5 4.5 0 0 0 14 16c2.5 0 4.5-2 4.5-4.8 0-2.1-.9-4.1-2.5-5.7-.2 1.8-1.1 3-2.2 3.5.7-2.2.2-5-1.8-7z"/>
-              <path d="M8.5 14.5C6.8 15.8 6 17.5 6 19a6 6 0 0 0 12 0c0-1.6-.6-3-1.6-4.2"/>
-            </svg>
-            <span data-i18n="heroCtaPrimary">Play Get in the F*cking Furnace</span>
-            <svg class="arrow-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M4 12L12 4M6 4h6v6"/>
-            </svg>
-          </a>
-          <a class="btn btn-ghost" href="#featured">
-            <span data-i18n="heroCtaSecondary">Explore All Games</span>
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M8 3v10M4 9l4 4 4-4"/>
-            </svg>
-          </a>
-        </div>
-
-        <div class="hero-metrics" aria-label="Studio Highlights">
-          <div class="metric">
-            <span class="metric-val" data-i18n="metric1Val">03</span>
-            <span class="metric-label" data-i18n="metric1Label">Games Live</span>
-          </div>
-          <div class="metric">
-            <span class="metric-val" data-i18n="metric2Val">WEB + PC</span>
-            <span class="metric-label" data-i18n="metric2Label">Free on itch.io</span>
-          </div>
-          <div class="metric">
-            <span class="metric-val" data-i18n="metric3Val">100%</span>
-            <span class="metric-label" data-i18n="metric3Label">Independent</span>
-          </div>
-        </div>
-      </div>
-    </header>
-
-    <main>
-
-      <!-- ================================================================
-           01. FLAGSHIP RELEASE: GET IN THE F*CKING FURNACE
-           ================================================================ -->
-      <section class="section reveal" id="featured" aria-labelledby="sec1-heading">
-        <div class="section-head">
-          <div>
-            <div class="section-kicker" data-i18n="sec1Kicker">01 // FLAGSHIP RELEASE</div>
-            <h2 class="section-title" id="sec1-heading" data-i18n="sec1Title">Newest from the Forge</h2>
-          </div>
-          <span class="section-note" data-i18n="sec1Note">PLAYABLE IN BROWSER & WINDOWS</span>
-        </div>
-
-        <article class="spotlight-card featured-card">
-          <!-- Interactive Media Theater -->
-          <div class="theater">
-            <div class="theater-stage" id="furnace-stage" role="button" tabindex="0" aria-label="Expand game screenshot">
-              <div class="theater-overlay-top">
-                <span class="badge-new" data-i18n="furnaceBadge">NEW RELEASE · 2026</span>
-                <span class="zoom-hint">
-                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                    <path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4"/>
-                  </svg>
-                  <span data-i18n="furnaceZoom">Expand</span>
-                </span>
-              </div>
-
-              <img class="active" src="assets/furnace-hero.webp" alt="GET IN THE F*CKING FURNACE key art" width="1280" height="720">
-              <img src="assets/furnace-shot-1.webp" alt="Feeding corpses into the dungeon furnace" width="1280" height="720">
-              <img src="assets/furnace-shot-2.webp" alt="AK-47 red dot combat inside the dungeon corridor" width="1280" height="720">
-              <img src="assets/furnace-shot-3.webp" alt="Orc Warlord boss showdown" width="1280" height="720">
-            </div>
-
-            <div class="theater-caption" id="furnace-caption">
-              GET IN THE F*CKING FURNACE · Chop · Haul · Burn · Expand
-            </div>
-
-            <div class="theater-thumbs" id="furnace-thumbs" role="tablist" aria-label="Furnace screenshots">
-              <button type="button" class="thumb-btn active" role="tab" aria-selected="true" aria-label="Key Art">
-                <img src="assets/furnace-hero.webp" alt="" width="240" height="135">
-              </button>
-              <button type="button" class="thumb-btn" role="tab" aria-selected="false" aria-label="Feed the Furnace">
-                <img src="assets/furnace-shot-1.webp" alt="" width="240" height="135">
-              </button>
-              <button type="button" class="thumb-btn" role="tab" aria-selected="false" aria-label="AK-47 Combat">
-                <img src="assets/furnace-shot-2.webp" alt="" width="240" height="135">
-              </button>
-              <button type="button" class="thumb-btn" role="tab" aria-selected="false" aria-label="Warlord Boss">
-                <img src="assets/furnace-shot-3.webp" alt="" width="240" height="135">
-              </button>
-            </div>
-          </div>
-
-          <!-- Editorial Dossier -->
-          <div class="featured-dossier">
-            <div class="dossier-meta" data-i18n="furnaceMeta">ACTION FPS · CORPSE AUTOMATION · BROWSER & WINDOWS</div>
-            <h3 class="dossier-title">GET IN THE <span>F*CKING FURNACE</span></h3>
-            <p class="dossier-desc" data-i18n="furnaceDesc">
-              Killing enemies doesn’t pay. Dunking their bodies into the giant dungeon furnace does. Chop, shoot across an 8-weapon arsenal, wire up lethal trap corridors, and slay the Orc Warlord.
-            </p>
-
-            <div class="feature-chips">
-              <span class="chip chip-ember" data-i18n="furnaceChip1">8-Weapon Arsenal</span>
-              <span class="chip chip-ember" data-i18n="furnaceChip2">Corpse Trick-Shots</span>
-              <span class="chip" data-i18n="furnaceChip3">Trap Automation</span>
-              <span class="chip" data-i18n="furnaceChip4">Boss + Endless Mode</span>
-            </div>
-
-            <div class="dossier-cta-row">
-              <a class="btn btn-ember" href="https://alteregointeractive.itch.io/get-in-the-fcking-furnace" target="_blank" rel="noopener">
-                <span data-i18n="furnaceCta">Play Free on itch.io</span>
-                <svg class="arrow-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path d="M4 12L12 4M6 4h6v6"/>
-                </svg>
-              </a>
-              <span class="platform-note">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <circle cx="12" cy="12" r="10"/>
-                  <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-                </svg>
-                <span data-i18n="furnacePlatformNote">Instant Browser WebGL + Windows x64 Download</span>
-              </span>
-            </div>
-          </div>
-        </article>
-      </section>
-
-      <!-- ================================================================
-           02. GAME ARCHIVE: KEŞKE & XENO CARDS
-           ================================================================ -->
-      <section class="section reveal" id="archive" aria-labelledby="sec2-heading">
-        <div class="section-head">
-          <div>
-            <div class="section-kicker" data-i18n="sec2Kicker">02 // GAME ARCHIVE</div>
-            <h2 class="section-title" id="sec2-heading" data-i18n="sec2Title">More Playable Worlds</h2>
-          </div>
-          <span class="section-note" data-i18n="sec2Note">HOVER OR TAP PREVIEW FOR GAMEPLAY</span>
-        </div>
-
-        <div class="games-grid">
-
-          <!-- KEŞKE -->
-          <a class="spotlight-card game-card keske" href="https://alteregointeractive.itch.io/keske" target="_blank" rel="noopener">
-            <div class="game-media">
-              <div class="game-media-badges">
-                <button type="button" class="shot-toggle" data-i18n="previewBtn">Gameplay</button>
-              </div>
-              <img class="cover-img" src="assets/keske.webp" alt="Keşke cover art" width="1000" height="794">
-              <img class="shot-img" src="assets/keske-shot.webp" alt="Keşke gameplay screenshot" width="1000" height="562">
-            </div>
-            <div class="game-body">
-              <div class="game-meta-row">
-                <div class="game-meta" data-i18n="keskeMeta">ATMOSPHERIC NARRATIVE · TIME LOOP</div>
-                <span class="media-pill" data-i18n="keskePill">BROWSER & WIN</span>
-              </div>
-              <h3 class="game-title">KEŞKE</h3>
-              <p class="game-desc" data-i18n="keskeDesc">
-                Relive the same earthquake night again and again. Race the aftershock, protect your family, and rewrite every "I wish..." before time runs out.
-              </p>
-              <div class="game-tags" id="keske-tags">
-                <span class="game-tag">2D Pixel Art</span>
-                <span class="game-tag">Time Loop</span>
-                <span class="game-tag">Story-Driven</span>
-              </div>
-              <div class="game-footer">
-                <span class="game-cta">
-                  <span data-i18n="playCta">Play on itch.io</span>
-                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <path d="M4 12L12 4M6 4h6v6"/>
-                  </svg>
-                </span>
-                <span class="free-tag" data-i18n="freeTag">FREE TO PLAY</span>
-              </div>
-            </div>
-          </a>
-
-          <!-- XENO CARDS -->
-          <a class="spotlight-card game-card xeno" href="https://alteregointeractive.itch.io/xeno-cards" target="_blank" rel="noopener">
-            <div class="game-media">
-              <div class="game-media-badges">
-                <button type="button" class="shot-toggle" data-i18n="previewBtn">Gameplay</button>
-              </div>
-              <img class="cover-img" src="assets/xeno.webp" alt="Xeno Cards cover art" width="630" height="500">
-              <img class="shot-img" src="assets/xeno-shot.webp" alt="Xeno Cards gameplay screenshot" width="1000" height="562">
-            </div>
-            <div class="game-body">
-              <div class="game-meta-row">
-                <div class="game-meta" data-i18n="xenoMeta">TACTICAL CARD BATTLE · SCI-FI</div>
-                <span class="media-pill" data-i18n="xenoPill">BROWSER & WIN</span>
-              </div>
-              <h3 class="game-title">XENO CARDS</h3>
-              <p class="game-desc" data-i18n="xenoDesc">
-                Outsmart an alien commander in a high-stakes lane card duel before the orbital laser countdown hits zero. Ten minutes to save Earth.
-              </p>
-              <div class="game-tags" id="xeno-tags">
-                <span class="game-tag">Turn-Based</span>
-                <span class="game-tag">10-Min Timer</span>
-                <span class="game-tag">3D Sci-Fi</span>
-              </div>
-              <div class="game-footer">
-                <span class="game-cta">
-                  <span data-i18n="playCta">Play on itch.io</span>
-                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <path d="M4 12L12 4M6 4h6v6"/>
-                  </svg>
-                </span>
-                <span class="free-tag" data-i18n="freeTag">FREE TO PLAY</span>
-              </div>
-            </div>
-          </a>
-
-        </div>
-      </section>
-
-      <!-- ================================================================
-           03. STUDIO MASCOT (KRAL BUMBO) & ITCH.IO PORTAL
-           ================================================================ -->
-      <section class="section reveal" id="studio" aria-labelledby="sec3-heading">
-        <div class="section-head">
-          <div>
-            <div class="section-kicker" data-i18n="sec3Kicker">03 // STUDIO & HUB</div>
-            <h2 class="section-title" id="sec3-heading" data-i18n="sec3Title">Straight from the Studio</h2>
-          </div>
-        </div>
-
-        <div class="studio-split">
-
-          <!-- Kral Bumbo Card -->
-          <div class="spotlight-card bumbo-card" id="bumbo-card">
-            <div class="bumbo-content">
-              <div class="bumbo-label" data-i18n="bumboLabel">STUDIO MASCOT · OFFICIAL ENDORSEMENT</div>
-              <div class="bumbo-quote" id="bumbo-quote" data-i18n="bumboQuote">
-                "Not saying this just because they drew me, but the games are genuinely good."
-              </div>
-              <div class="bumbo-foot">
-                <span class="bumbo-author">KRAL BUMBO</span>
-              </div>
-            </div>
-            <img class="bumbo-img" src="assets/kaplan.webp" alt="Kral Bumbo" width="420" height="368">
-          </div>
-
-          <!-- Official itch.io Studio Hub -->
-          <a class="spotlight-card itch-portal" href="https://alteregointeractive.itch.io" target="_blank" rel="noopener">
-            <div class="itch-top">
-              <div class="itch-icon-box">
-                <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <path fill="#FA5C5C" d="M3.13 1.338C2.08 1.96.02 4.328 0 4.95v1.03c0 1.303 1.22 2.45 2.325 2.45 1.33 0 2.436-1.102 2.436-2.41 0 1.308 1.07 2.41 2.4 2.41 1.328 0 2.362-1.102 2.362-2.41 0 1.308 1.137 2.41 2.466 2.41h.024c1.33 0 2.466-1.102 2.466-2.41 0 1.308 1.034 2.41 2.363 2.41 1.33 0 2.4-1.102 2.4-2.41 0 1.308 1.106 2.41 2.435 2.41C22.78 8.43 24 7.282 24 5.98V4.95c-.02-.62-2.082-2.99-3.13-3.612-3.253-.114-5.508-.134-8.87-.133-3.362 0-7.945.053-8.87.133zm6.376 6.477a2.74 2.74 0 0 1-.468.602c-.5.49-1.19.795-1.947.795a2.786 2.786 0 0 1-1.95-.795c-.182-.178-.32-.37-.446-.59-.127.222-.303.412-.486.59a2.788 2.788 0 0 1-1.95.795c-.092 0-.187-.025-.264-.052-.107 1.113-.152 2.176-.168 2.95v.005l-.006 1.167c.02 2.334-.23 7.564 1.03 8.85 1.952.454 5.545.662 9.15.663 3.605 0 7.198-.21 9.15-.664 1.26-1.284 1.01-6.514 1.03-8.848l-.006-1.167v-.004c-.016-.775-.06-1.838-.168-2.95-.077.026-.172.052-.263.052a2.788 2.788 0 0 1-1.95-.795c-.184-.178-.36-.368-.486-.59-.127.22-.265.412-.447.59a2.786 2.786 0 0 1-1.95.794c-.76 0-1.446-.303-1.948-.793a2.74 2.74 0 0 1-.468-.602 2.738 2.738 0 0 1-.463.602 2.787 2.787 0 0 1-1.95.794h-.16a2.787 2.787 0 0 1-1.95-.793 2.738 2.738 0 0 1-.464-.602zm-2.004 2.59v.002c.795.002 1.5 0 2.373.953.687-.072 1.406-.108 2.125-.107.72 0 1.438.035 2.125.107.873-.953 1.578-.95 2.372-.953.376 0 1.876 0 2.92 2.934l1.123 4.028c.832 2.995-.266 3.068-1.636 3.07-2.03-.075-3.156-1.55-3.156-3.025-1.124.184-2.436.276-3.748.277-1.312 0-2.624-.093-3.748-.277 0 1.475-1.125 2.95-3.156 3.026-1.37-.004-2.468-.077-1.636-3.072l1.122-4.027c1.045-2.934 2.545-2.934 2.92-2.934zM12 12.714c-.002.002-2.14 1.964-2.523 2.662l1.4-.056v1.22c0 .056.56.033 1.123.007.562.026 1.124.05 1.124-.008v-1.22l1.4.055C14.138 14.677 12 12.713 12 12.713z"/>
-                </svg>
-              </div>
-              <span class="ext-arrow" aria-hidden="true">
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M4 12L12 4M6 4h6v6"/>
-                </svg>
-              </span>
-            </div>
-            <div class="itch-body">
-              <div class="itch-title" data-i18n="itchTitle">All Games on itch.io</div>
-              <p class="itch-desc" data-i18n="itchDesc">
-                Play instant WebGL builds, download PC versions, and follow our latest jam releases & devlogs.
-              </p>
-              <span class="itch-url">alteregointeractive.itch.io</span>
-            </div>
-          </a>
-
-        </div>
-      </section>
-
-      <!-- ================================================================
-           04. SOCIAL CHANNELS
-           ================================================================ -->
-      <section class="section reveal" id="channels" aria-labelledby="sec4-heading">
-        <div class="section-head">
-          <div>
-            <div class="section-kicker" data-i18n="sec4Kicker">04 // CHANNELS</div>
-            <h2 class="section-title" id="sec4-heading" data-i18n="sec4Title">Follow the Chaos</h2>
-          </div>
-          <span class="section-note" data-i18n="sec4Note">DEVLOGS, CLIPS & BEHIND THE SCENES</span>
-        </div>
-
-        <div class="socials-grid">
-          <a class="social-card ig" href="https://www.instagram.com/alteregointeractive/" target="_blank" rel="noopener">
-            <div class="social-head">
-              <div class="social-ico-wrap">
-                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <defs>
-                    <linearGradient id="ig-grad" x1="0%" y1="100%" x2="100%" y2="0%">
-                      <stop offset="0%" stop-color="#f09433"/>
-                      <stop offset="30%" stop-color="#e6683c"/>
-                      <stop offset="55%" stop-color="#dc2743"/>
-                      <stop offset="80%" stop-color="#cc2366"/>
-                      <stop offset="100%" stop-color="#bc1888"/>
-                    </linearGradient>
-                  </defs>
-                  <rect x="2.5" y="2.5" width="19" height="19" rx="5.2" stroke="url(#ig-grad)" stroke-width="2"/>
-                  <circle cx="12" cy="12" r="4.3" stroke="url(#ig-grad)" stroke-width="2"/>
-                  <circle cx="17.4" cy="6.6" r="1.15" fill="url(#ig-grad)"/>
-                </svg>
-              </div>
-              <svg class="social-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M4 12L12 4M6 4h6v6"/>
-              </svg>
-            </div>
-            <div class="social-info">
-              <span class="social-name">Instagram</span>
-              <span class="social-handle">@alteregointeractive</span>
-            </div>
-          </a>
-
-          <a class="social-card tt" href="https://www.tiktok.com/@alteregointeractive" target="_blank" rel="noopener">
-            <div class="social-head">
-              <div class="social-ico-wrap">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.2 6.2 0 1 0 5.3 6.2V8.4a7.7 7.7 0 0 0 4.4 1.4V6.5a4.5 4.5 0 0 1-4.4-4.5z"/>
-                </svg>
-              </div>
-              <svg class="social-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M4 12L12 4M6 4h6v6"/>
-              </svg>
-            </div>
-            <div class="social-info">
-              <span class="social-name">TikTok</span>
-              <span class="social-handle">@alteregointeractive</span>
-            </div>
-          </a>
-
-          <a class="social-card yt" href="https://www.youtube.com/@alteregointeractive" target="_blank" rel="noopener">
-            <div class="social-head">
-              <div class="social-ico-wrap">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <rect x="1.5" y="4.5" width="21" height="15" rx="4.5" fill="currentColor"/>
-                  <path d="M10 8.8l5.4 3.2-5.4 3.2z" fill="#121218"/>
-                </svg>
-              </div>
-              <svg class="social-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M4 12L12 4M6 4h6v6"/>
-              </svg>
-            </div>
-            <div class="social-info">
-              <span class="social-name">YouTube</span>
-              <span class="social-handle">Alter Ego Interactive</span>
-            </div>
-          </a>
-
-          <a class="social-card xx" href="https://x.com/MadeByAlterEgo" target="_blank" rel="noopener">
-            <div class="social-head">
-              <div class="social-ico-wrap">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/>
-                </svg>
-              </div>
-              <svg class="social-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M4 12L12 4M6 4h6v6"/>
-              </svg>
-            </div>
-            <div class="social-info">
-              <span class="social-name">X</span>
-              <span class="social-handle">@MadeByAlterEgo</span>
-            </div>
-          </a>
-        </div>
-      </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="site-footer">
-      <div class="footer-left">
-        <span class="footer-mark">ALTER EGO INTERACTIVE</span>
-        <span>·</span>
-        <span>© 2026</span>
-      </div>
-      <a class="back-top" href="#top">
-        <span data-i18n="backTop">Back to top</span>
-        <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M8 13V3M4 7l4-4 4 4"/>
-        </svg>
-      </a>
-    </footer>
-
-  </div>
-
-  <!-- Fullscreen Lightbox -->
-  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Screenshot viewer">
-    <div class="lightbox-inner">
-      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
-      <img class="lightbox-img" id="lightbox-img" src="" alt="">
-      <div class="lightbox-cap" id="lightbox-cap"></div>
+<header class="hub">
+  <div class="hub-top">
+    <a class="brand" href="#top" aria-label="Alter Ego Interactive">
+      <img src="assets/emblem.webp" alt="" width="260" height="430">
+      <span class="brand-name" lang="en-US">Alter Ego <small>Interactive</small></span>
+    </a>
+    <div class="quick">
+      <a href="https://discord.gg/YdgVNtmnDk" target="_blank" rel="noopener" aria-label="Discord"><svg><use href="#i-discord"/></svg></a>
+      <a href="https://alteregointeractive.itch.io/" target="_blank" rel="noopener" aria-label="itch.io"><svg><use href="#i-itch"/></svg></a>
+    </div>
+    <button class="still" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="i-play" d="M7 4l13 8-13 8z"/></svg><span class="still-t"><span lang="tr">Hareketi durdur</span><span lang="en">Pause motion</span></span><span class="still-p"><span lang="tr">Hareketi başlat</span><span lang="en">Play motion</span></span></button>
+    <div class="lang" role="group" aria-label="Language / Dil">
+      <button type="button" data-lang="tr" aria-label="Türkçe">TR</button>
+      <button type="button" data-lang="en" aria-label="English">EN</button>
     </div>
   </div>
 
-  <script src="app.js?v=4"></script>
+  <h1><span lang="tr">Sadece oynamak istediğimiz oyunları yapıyoruz.</span><span lang="en">We make the games we want to play.</span></h1>
+
+  <nav class="links" aria-label="Links">
+    <a class="link link-discord" style="--i:0" href="https://discord.gg/YdgVNtmnDk" target="_blank" rel="noopener">
+      <svg><use href="#i-discord"/></svg><b>Discord</b>
+      <span class="hint"><span lang="tr">yeni açıldı</span><span lang="en">just opened</span></span>
+    </a>
+    <a class="link link-itch" style="--i:1" href="https://alteregointeractive.itch.io/" target="_blank" rel="noopener">
+      <svg><use href="#i-itch"/></svg><b>itch.io</b>
+      <span class="hint"><span lang="tr">oyunlar ücretsiz</span><span lang="en">free games</span></span>
+    </a>
+    <a class="link" style="--i:2" href="https://www.youtube.com/@alteregointeractive" target="_blank" rel="noopener"><svg><use href="#i-youtube"/></svg><b>YouTube</b></a>
+    <a class="link" style="--i:3" href="https://www.tiktok.com/@alteregointeractive" target="_blank" rel="noopener"><svg><use href="#i-tiktok"/></svg><b>TikTok</b></a>
+    <a class="link" style="--i:4" href="https://x.com/MadeByAlterEgo" target="_blank" rel="noopener"><svg><use href="#i-x"/></svg><b>X</b></a>
+    <a class="link" style="--i:5" href="https://www.instagram.com/alteregointeractive/" target="_blank" rel="noopener"><svg><use href="#i-instagram"/></svg><b>Instagram</b></a>
+  </nav>
+  <div class="spire" aria-hidden="true"><i></i></div>
+</header>
+
+<nav class="panels" id="games" aria-label="Games">
+  <a class="panel p-shadeleash" href="#shadeleash" style="--n:0">
+    <span class="stage"><img class="ly far" src="assets/hero/shade-bg-s.webp" srcset="assets/hero/shade-bg-s.webp 432w, assets/hero/shade-bg.webp 900w" sizes="(min-width:1180px) 60vw, 45vw" alt="" width="900" height="1000"><img class="ly beast" src="assets/hero/shade-beast-s.webp" srcset="assets/hero/shade-beast-s.webp 432w, assets/hero/shade-beast.webp 900w" sizes="(min-width:1180px) 60vw, 45vw" alt="" width="900" height="1000"><i class="ly eyes"></i><img class="ly floor" src="assets/hero/shade-floor-s.webp" srcset="assets/hero/shade-floor-s.webp 432w, assets/hero/shade-floor.webp 900w" sizes="(min-width:1180px) 60vw, 45vw" alt="" width="900" height="1000"><img class="ly knight" src="assets/hero/shade-knight-s.webp" srcset="assets/hero/shade-knight-s.webp 432w, assets/hero/shade-knight.webp 900w" sizes="(min-width:1180px) 60vw, 45vw" alt="" width="900" height="1000"></span>
+    <span class="name">Shadeleash</span></a>
+  <a class="panel p-furnace" href="#furnace" style="--n:1">
+    <span class="stage"><video class="ly far" muted loop playsinline preload="none" data-src="assets/v/panel-fire.mp4" poster="assets/v/panel-fire.webp" aria-hidden="true" tabindex="-1"></video><i class="ly heat"></i><img class="ly orc" src="assets/hero/furnace-orc-s.webp" srcset="assets/hero/furnace-orc-s.webp 432w, assets/hero/furnace-orc.webp 900w" sizes="(min-width:1180px) 60vw, 45vw" alt="" width="900" height="1000"><i class="ly heat front"></i></span>
+    <span class="name">GET IN THE F*CKING FURNACE</span></a>
+  <a class="panel p-xeno" href="#xeno" style="--n:2">
+    <span class="stage"><img class="ly far" src="assets/hero/xeno-bg-s.webp" srcset="assets/hero/xeno-bg-s.webp 432w, assets/hero/xeno-bg.webp 900w" sizes="(min-width:1180px) 60vw, 45vw" alt="" width="900" height="1000"><canvas class="ly alien" data-src="assets/hero/xeno-alien" width="480" height="1000"></canvas><noscript><img class="ly" src="assets/hero/xeno-alien.webp" alt=""></noscript></span>
+    <span class="name">Xeno Cards</span></a>
+  <a class="panel p-keske" href="#keske" style="--n:3">
+    <span class="stage"><i class="ly hall"></i><i class="ly beam"></i><i class="ly runner"></i></span>
+    <span class="name">Keşke</span></a>
+  <a class="panel p-ptyps" href="#ptyps" style="--n:4">
+    <span class="stage"><video class="ly far" muted loop playsinline preload="none" data-src="assets/v/panel-ship.mp4" poster="assets/v/panel-ship.webp" aria-hidden="true" tabindex="-1"></video></span>
+    <span class="name">Please Take Your Pills, Sir <small><i lang="tr">Yapım aşamasında</i><i lang="en">In development</i></small></span></a>
+  <canvas class="fx" aria-hidden="true"></canvas>
+</nav>
+
+<main>
+  <section class="game g-shadeleash" id="shadeleash" aria-labelledby="t-shadeleash">
+    <div class="world">
+      <picture><source media="(min-width:760px)" srcset="assets/v/shadeleash-w.webp"><img src="assets/v/shadeleash-t.webp" alt="" width="640" height="800" loading="lazy"></picture>
+      <video muted loop playsinline preload="none" data-w="assets/v/shadeleash-{lang}-w.mp4" data-t="assets/v/shadeleash-{lang}-t.mp4" aria-hidden="true" tabindex="-1"></video>
+    </div>
+    <div class="copy">
+      <h2 id="t-shadeleash"><img src="assets/logo-shadeleash.webp" alt="Shadeleash" width="720" height="510" loading="lazy"></h2>
+      <p class="pitch"><span lang="tr">Şövalye değilsin, onun gölgesisin. Aranızdaki bağı ger, değdiği her düşmanı kes.</span><span lang="en">You are not the knight. You are his shadow. Pull the bond tight and cut every enemy it touches.</span></p>
+      <p class="fact"><span lang="tr">Kingdom Jam 2026'da ikinci oldu. 48 saatte yapıldı.</span><span lang="en">2nd place at Kingdom Jam 2026. Made in 48 hours.</span></p>
+      <div class="acts">
+        <a class="btn" href="https://alteregointeractive.itch.io/shadeleash" target="_blank" rel="noopener"><span lang="tr">Tarayıcıda oyna</span><span lang="en">Play in browser</span></a>
+        <a class="more" href="https://www.youtube.com/watch?v=ZalTEOO2s0w" target="_blank" rel="noopener"><span lang="tr">Fragmanı izle</span><span lang="en">Watch the trailer</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="game g-furnace" id="furnace" aria-labelledby="t-furnace">
+    <div class="world">
+      <picture><source media="(min-width:760px)" srcset="assets/v/furnace-w.webp"><img src="assets/v/furnace-t.webp" alt="" width="640" height="800" loading="lazy"></picture>
+      <video muted loop playsinline preload="none" data-w="assets/v/furnace-w.mp4" data-t="assets/v/furnace-t.mp4" aria-hidden="true" tabindex="-1"></video>
+    </div>
+    <div class="copy">
+      <h2 id="t-furnace"><span>GET IN THE</span> F*CKING FURNACE</h2>
+      <p class="pitch"><span lang="tr">Düşmanı öldürmek para etmiyor, cesedini fırına atmak ediyor. Silahlan, tuzak kur, onuncu gecede Savaş Lordu'nu yen.</span><span lang="en">Killing enemies doesn't pay. Feeding them to the furnace does. Arm up, set traps and beat the Warlord on night ten.</span></p>
+      <div class="acts">
+        <a class="btn" href="https://alteregointeractive.itch.io/get-in-the-fcking-furnace" target="_blank" rel="noopener"><span lang="tr">Tarayıcıda oyna</span><span lang="en">Play in browser</span></a>
+        <a class="more" href="https://www.youtube.com/watch?v=kNftKaozpI8" target="_blank" rel="noopener"><span lang="tr">Fragmanı izle</span><span lang="en">Watch the trailer</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="game g-xeno flip" id="xeno" aria-labelledby="t-xeno">
+    <div class="world">
+      <picture><source media="(min-width:760px)" srcset="assets/v/xeno-w.webp"><img src="assets/v/xeno-t.webp" alt="" width="640" height="800" loading="lazy"></picture>
+      <video muted loop playsinline preload="none" data-w="assets/v/xeno-w.mp4" data-t="assets/v/xeno-t.mp4" aria-hidden="true" tabindex="-1"></video>
+    </div>
+    <div class="copy">
+      <h2 id="t-xeno">Xeno Cards</h2>
+      <p class="pitch"><span lang="tr">Uzaylı komutanla kart oynuyorsun, masada Dünya var. Lazer ateşlenene kadar on dakikan var.</span><span lang="en">You're playing cards against an alien commander and Earth is the stake. Ten minutes until the laser fires.</span></p>
+      <p class="fact"><span lang="tr">Vault Jam '25 birincisi.</span><span lang="en">Winner of Vault Jam '25.</span></p>
+      <div class="acts">
+        <a class="btn" href="https://alteregointeractive.itch.io/xeno-cards" target="_blank" rel="noopener"><span lang="tr">Tarayıcıda oyna</span><span lang="en">Play in browser</span></a>
+        <a class="more" href="https://www.youtube.com/shorts/qDGjMNeppFk" target="_blank" rel="noopener"><span lang="tr">Videoyu izle</span><span lang="en">Watch the video</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="game g-keske" id="keske" aria-labelledby="t-keske">
+    <div class="world">
+      <picture><source media="(min-width:760px)" srcset="assets/v/keske-w.webp"><img src="assets/v/keske-t.webp" alt="" width="640" height="800" loading="lazy"></picture>
+      <video muted loop playsinline preload="none" data-w="assets/v/keske-w.mp4" data-t="assets/v/keske-t.mp4" aria-hidden="true" tabindex="-1"></video>
+    </div>
+    <div class="copy">
+      <h2 id="t-keske"><img src="assets/logo-keske.png" alt="Keşke" width="294" height="99" loading="lazy"></h2>
+      <p class="pitch"><span lang="tr">Aynı deprem gecesini baştan yaşıyorsun. Her kayıptan bir "keşke" kalıyor, ertesi gece onu değiştirmeye çalışıyorsun.</span><span lang="en">You relive the same earthquake night. Every loss leaves you with an "I wish", and the next night you try to change it.</span></p>
+      <p class="fact"><span lang="tr">Civil Game Jam 2026'da yapıldı. Deprem, ölüm ve kayıp konularını işliyor.</span><span lang="en">Made at Civil Game Jam 2026. Contains themes of earthquakes, death and loss.</span></p>
+      <div class="acts">
+        <a class="btn" href="https://alteregointeractive.itch.io/keske" target="_blank" rel="noopener"><span lang="tr">Tarayıcıda oyna</span><span lang="en">Play in browser</span></a>
+        <a class="more" href="https://www.youtube.com/watch?v=PVEvMXE6cOM" target="_blank" rel="noopener"><span lang="tr">Videoyu izle</span><span lang="en">Watch the video</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="game g-ptyps flip" id="ptyps" aria-labelledby="t-ptyps">
+    <div class="world">
+      <img src="assets/v/ptyps-t.webp" alt="" width="864" height="1080" loading="lazy">
+      <video muted loop playsinline preload="none" data-src="assets/v/ptyps-t.mp4" aria-hidden="true" tabindex="-1"></video>
+    </div>
+    <div class="copy">
+      <h2 id="t-ptyps">Please Take Your Pills, Sir</h2>
+      <p class="status"><span lang="tr">Yapım aşamasında</span><span lang="en">In development</span></p>
+      <p class="pitch"><span lang="tr">Yorulduysanız doğru yerdesiniz. Sıcak bir yatak, sakin bir deniz, her sabah birkaç vitamin.</span><span lang="en">Tired? You're in the right place. A warm bed, a calm sea, and a few vitamins at your door every morning.</span></p>
+      <div class="acts">
+        <a class="btn" href="https://www.youtube.com/shorts/Z7IXxPeNnT0" target="_blank" rel="noopener"><span lang="tr">Videoyu izle</span><span lang="en">Watch the video</span></a>
+        <a class="more" href="https://discord.gg/YdgVNtmnDk" target="_blank" rel="noopener"><span lang="tr">Discord'dan takip et</span><span lang="en">Follow it on Discord</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="send" hidden>
+    <p><span lang="tr">Oyunlar bilgisayar için. Telefondaysan linki kendine gönder, sonra aç.</span><span lang="en">The games are made for computers. On your phone? Send yourself the link and open it later.</span></p>
+    <button class="btn" type="button" id="send"><span lang="tr">Linki gönder</span><span lang="en">Send the link</span></button>
+    <p class="said" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="game join" id="discord" aria-labelledby="t-discord">
+    <div class="world">
+      <picture><source media="(min-width:760px)" srcset="assets/v/menu-w.webp"><img src="assets/v/menu-t.webp" alt="" width="1280" height="720" loading="lazy"></picture>
+      <video muted loop playsinline preload="none" data-w="assets/v/menu-w.mp4" data-t="assets/v/menu-t.mp4" aria-hidden="true" tabindex="-1"></video>
+    </div>
+    <div class="copy">
+      <h2 id="t-discord"><span lang="tr"><span lang="en-US">Discord</span>'a gel</span><span lang="en">Come to our Discord</span></h2>
+      <p class="pitch"><span lang="tr">Yeni oyunlardan klipleri sosyal medyadan önce orada paylaşıyoruz. Playtest rolünü alırsan erken sürümleri de denersin. Sohbet Türkçe ve İngilizce, çıkan her oyunun kendi kanalı var.</span><span lang="en">Clips from new games land there before our socials. Grab the Playtest role and you can try early builds too. We chat in English and Turkish, and every released game has its own channel.</span></p>
+      <div class="acts"><a class="btn" href="https://discord.gg/YdgVNtmnDk" target="_blank" rel="noopener"><span lang="tr">Sunucuya katıl</span><span lang="en">Join the server</span></a></div>
+    </div>
+    <figure>
+      <blockquote><span lang="tr">Beni çizdiler diye demiyorum, oyunlar harbiden iyi.</span><span lang="en">Not saying this just because they drew me, but the games are genuinely good.</span></blockquote>
+      <img src="assets/bumbo.webp" alt="Kral Bumbo" width="760" height="669" loading="lazy">
+    </figure>
+  </section>
+</main>
+
+<footer>
+  <nav class="foot-links" aria-label="Links">
+    <a href="https://discord.gg/YdgVNtmnDk" target="_blank" rel="noopener"><svg><use href="#i-discord"/></svg>Discord</a>
+    <a href="https://alteregointeractive.itch.io/" target="_blank" rel="noopener"><svg><use href="#i-itch"/></svg>itch.io</a>
+    <a href="https://www.youtube.com/@alteregointeractive" target="_blank" rel="noopener"><svg><use href="#i-youtube"/></svg>YouTube</a>
+    <a href="https://www.tiktok.com/@alteregointeractive" target="_blank" rel="noopener"><svg><use href="#i-tiktok"/></svg>TikTok</a>
+    <a href="https://x.com/MadeByAlterEgo" target="_blank" rel="noopener"><svg><use href="#i-x"/></svg>X</a>
+    <a href="https://www.instagram.com/alteregointeractive/" target="_blank" rel="noopener"><svg><use href="#i-instagram"/></svg>Instagram</a>
+  </nav>
+  <p>© 2026 Alter Ego Interactive</p>
+</footer>
+
+<script src="app.js?v=21" defer></script>
 </body>
 </html>

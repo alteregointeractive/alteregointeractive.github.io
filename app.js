@@ -1,424 +1,161 @@
-/* ==========================================================================
-   Alter Ego Interactive
-   ========================================================================== */
-
+/* Alter Ego Interactive */
 (() => {
   'use strict';
+  const root = document.documentElement;
+  const $ = (s, el = document) => [...el.querySelectorAll(s)];
+  const store = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch (e) { return null; } };
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wide = matchMedia('(min-width: 760px)');
 
-  /* --- 1. Bilingual Content Dictionary (EN / TR) --- */
-  const I18N = {
-    en: {
-      pageTitle: 'Alter Ego Interactive',
-      navGames: 'Games',
-      navStudio: 'Studio',
-      navFollow: 'Channels',
-      heroEyebrow: 'INDEPENDENT GAME STUDIO',
-      heroHeadline: 'We make the <span class="accent">games we want to play.</span>',
-      heroCtaPrimary: 'Play Get in the F*cking Furnace',
-      heroCtaSecondary: 'Explore All Games',
-      metric1Val: '03',
-      metric1Label: 'Games Live',
-      metric2Val: 'WEB + PC',
-      metric2Label: 'Free on itch.io',
-      metric3Val: '100%',
-      metric3Label: 'Independent',
+  /* ---------- Dil: iki dil de HTML'de durur, CSS yalnızca seçileni gösterir ---------- */
+  const say = (tr, en) => (root.lang === 'tr' ? tr : en);
+  const langBtns = $('[data-lang]');
+  const markLang = () => langBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === root.lang)));
+  langBtns.forEach((b) => b.addEventListener('click', () => {
+    root.lang = b.dataset.lang; store('lang', root.lang); markLang();
+    videos.forEach((v) => { if (v.dataset.w && v.dataset.w.includes('{lang}') && v.src) { v.src = pick(v); if (v.seen && motion) play(v); } });
+  }));
+  markLang();
 
-      sec1Kicker: '01 // FLAGSHIP RELEASE',
-      sec1Title: 'Newest from the Forge',
-      sec1Note: 'PLAYABLE IN BROWSER & WINDOWS',
+  /* ---------- Görüntüler: ekrana girince iner ve oynar, çıkınca durur ---------- */
+  const videos = $('video');
+  let motion = store('motion') !== 'off' && !(navigator.connection && navigator.connection.saveData);
+  const pick = (v) => (v.dataset.src || (wide.matches ? v.dataset.w : v.dataset.t)).replace('{lang}', root.lang);
+  const play = (v) => {
+    if (!v.src) v.src = pick(v);
+    const p = v.play();
+    if (p) p.catch(() => {});
+  };
+  videos.forEach((v) => v.addEventListener('playing', () => v.classList.add('on')));
+  const watch = () => {
+    const io = new IntersectionObserver((es) => es.forEach(({ target: v, isIntersecting }) => {
+      v.seen = isIntersecting;
+      if (isIntersecting && motion) play(v); else if (!v.paused) v.pause();
+    }), { rootMargin: '10% 0px' });
+    videos.forEach((v) => io.observe(v));
+  };
+  if (document.readyState === 'complete') watch(); else addEventListener('load', watch);
 
-      furnaceBadge: 'NEW RELEASE · 2026',
-      furnaceZoom: 'Expand',
-      furnaceMeta: 'ACTION FPS · CORPSE AUTOMATION · BROWSER & WINDOWS',
-      furnaceDesc: 'Killing enemies doesn’t pay. Dunking their bodies into the giant dungeon furnace does. Chop, shoot across an 8-weapon arsenal, wire up lethal trap corridors, and slay the Orc Warlord.',
-      furnaceChip1: '8-Weapon Arsenal',
-      furnaceChip2: 'Corpse Trick-Shots',
-      furnaceChip3: 'Trap Automation',
-      furnaceChip4: 'Boss + Endless Mode',
-      furnaceCta: 'Play Free on itch.io',
-      furnacePlatformNote: 'Instant Browser WebGL + Windows x64 Download',
-      furnaceCaptions: [
-        'GET IN THE F*CKING FURNACE · Chop · Haul · Burn · Expand',
-        'Keep the furnace roaring, dunk corpses to build Heat Multiplier up to ×2',
-        '8-weapon arsenal including Red Dot AK-47, Dual Uzi, Shotgun & Minigun',
-        'Survive 10 escalating nights and face the 3-phase Orc Warlord'
-      ],
+  /* ---------- İlk ekran: parçacıklar, süzülen uzaylı, fareyle derinlik ---------- */
+  const panels = document.querySelector('.panels');
+  const fx = panels.querySelector('.fx');
+  const g = fx.getContext('2d');
+  const alien = panels.querySelector('.alien');
+  const ag = alien.getContext('2d');
+  const art = new Image();
+  const setAlien = () => { const s = innerWidth < 760 ? '-s' : ''; art.src = `${alien.dataset.src}${s}.webp`; };
+  art.onload = () => { alien.width = art.width; alien.height = art.height; drawAlien(0); };
+  setAlien();
 
-      sec2Kicker: '02 // GAME ARCHIVE',
-      sec2Title: 'More Playable Worlds',
-      sec2Note: 'HOVER OR TAP PREVIEW FOR GAMEPLAY',
-      previewBtn: 'Gameplay',
-      coverBtn: 'Cover',
-      freeTag: 'FREE TO PLAY',
-      playCta: 'Play on itch.io',
-
-      keskePill: 'BROWSER & WIN',
-      keskeMeta: 'ATMOSPHERIC NARRATIVE · TIME LOOP',
-      keskeDesc: 'Relive the same earthquake night again and again. Race the aftershock, protect your family, and rewrite every "I wish..." before time runs out.',
-      keskeTags: ['2D Pixel Art', 'Time Loop', 'Story-Driven'],
-
-      xenoPill: 'BROWSER & WIN',
-      xenoMeta: 'TACTICAL CARD BATTLE · SCI-FI',
-      xenoDesc: 'Outsmart an alien commander in a high-stakes lane card duel before the orbital laser countdown hits zero. Ten minutes to save Earth.',
-      xenoTags: ['Turn-Based', '10-Min Timer', '3D Sci-Fi'],
-
-      sec3Kicker: '03 // STUDIO & HUB',
-      sec3Title: 'Straight from the Studio',
-
-      bumboLabel: 'STUDIO MASCOT · OFFICIAL ENDORSEMENT',
-      bumboQuote: '"Not saying this just because they drew me, but the games are genuinely good."',
-
-      itchTitle: 'All Games on itch.io',
-      itchDesc: 'Play instant WebGL builds, download PC versions, and follow our latest jam releases & devlogs.',
-
-      sec4Kicker: '04 // CHANNELS',
-      sec4Title: 'Follow the Chaos',
-      sec4Note: 'DEVLOGS, CLIPS & BEHIND THE SCENES',
-      backTop: 'Back to top'
-    },
-    tr: {
-      pageTitle: 'Alter Ego Interactive',
-      navGames: 'Oyunlar',
-      navStudio: 'Stüdyo',
-      navFollow: 'Kanallar',
-      heroEyebrow: 'BAĞIMSIZ OYUN STÜDYOSU',
-      heroHeadline: 'Sadece <span class="accent">oynamak istediğimiz</span> oyunları&nbsp;yapıyoruz.',
-      heroCtaPrimary: "Get in the F*cking Furnace'ı Oyna",
-      heroCtaSecondary: 'Tüm Oyunlara Göz At',
-      metric1Val: '03',
-      metric1Label: 'Yayınlanan Oyun',
-      metric2Val: 'WEB + PC',
-      metric2Label: "itch.io'da Ücretsiz",
-      metric3Val: '%100',
-      metric3Label: 'Bağımsız Stüdyo',
-
-      sec1Kicker: '01 // YENİ ÇIKAN OYUN',
-      sec1Title: 'Ocaktan Yeni Çıktı',
-      sec1Note: 'TARAYICIDA VE WINDOWS’TA OYNA',
-
-      furnaceBadge: 'YENİ ÇIKTI · 2026',
-      furnaceZoom: 'Büyüt',
-      furnaceMeta: 'AKSİYON FPS · CESET OTOMASYONU · TARAYICI & WINDOWS',
-      furnaceDesc: 'Altın düşmanları öldürünce değil, cesetlerini dev zindan ocağına fırlatınca gelir. 8 silahlı cephanelikle biç, tuzak koridoru kur ve Ork Savaş Lordu’nu devir.',
-      furnaceChip1: '8 Silahlı Cephanelik',
-      furnaceChip2: 'Ceset Basketbolu',
-      furnaceChip3: 'Tuzak Otomasyonu',
-      furnaceChip4: 'Boss + Sonsuz Mod',
-      furnaceCta: "itch.io'da Ücretsiz Oyna",
-      furnacePlatformNote: 'İndirmeden Tarayıcıda (WebGL) + Windows x64 İndirme',
-      furnaceCaptions: [
-        'GET IN THE F*CKING FURNACE · Biç · Sürükle · Yak · Büyüt',
-        'Ocağı canlı tut, cesetleri içeri fırlatarak Isı Çarpanını ×2’ye çıkar',
-        'Red Dot AK-47, Çift Uzi, Pompalı ve Minigun dahil 8 silahlı cephanelik',
-        '10 giderek zorlaşan geceye dayan ve 3 fazlı Ork Savaş Lordu’yla yüzleş'
-      ],
-
-      sec2Kicker: '02 // OYUN ARŞİVİ',
-      sec2Title: 'Diğer Oyunlarımız',
-      sec2Note: 'OYNANIŞ İÇİN ÜZERİNE GEL VEYA DOKUN',
-      previewBtn: 'Oynanış',
-      coverBtn: 'Kapak',
-      freeTag: 'ÜCRETSİZ OYNA',
-      playCta: "itch.io'da Oyna",
-
-      keskePill: 'TARAYICI & WIN',
-      keskeMeta: 'HİKAYE ODAKLI MACERA · ZAMAN DÖNGÜSÜ',
-      keskeDesc: 'Aynı deprem gecesini tekrar tekrar yaşıyorsun. Artçı gelmeden aileni kurtar, her kayıpta geriye kalan "keşke"yi değiştir.',
-      keskeTags: ['2D Piksel Sanat', 'Zaman Döngüsü', 'Hikaye Odaklı'],
-
-      xenoPill: 'TARAYICI & WIN',
-      xenoMeta: 'STRATEJİK KART OYUNU · BİLİM KURGU',
-      xenoDesc: 'Yörünge lazeri ateşlenmeden uzaylı komutanı kart savaşında alt et. Dünya’yı kurtarmak için sadece on dakikan var.',
-      xenoTags: ['Sıra Tabanlı', '10 Dakika Süre', '3D Bilim Kurgu'],
-
-      sec3Kicker: '03 // STÜDYO & PORTAL',
-      sec3Title: 'Stüdyodan Direkt',
-
-      bumboLabel: 'STÜDYO MASKOTU · RESMİ ONAYLI',
-      bumboQuote: '"Beni çizdiler diye demiyorum, oyunlar harbiden iyi."',
-
-      itchTitle: "Tüm Oyunlarımız itch.io'da",
-      itchDesc: 'Tarayıcıda anında WebGL sürümlerini oyna, PC sürümlerini indir ve yeni oyun duyurularını kaçırma.',
-
-      sec4Kicker: '04 // KANALLAR',
-      sec4Title: 'Kaosa Katıl',
-      sec4Note: 'GELİŞTİRME GÜNLÜKLERİ, KLİPLER & SAHNE ARKASI',
-      backTop: 'Yukarı çık'
+  const drawAlien = (t) => {
+    const { width: w, height: h } = art; if (!w) return;
+    const step = h > 600 ? 4 : 3, m = w * .06;
+    ag.clearRect(0, 0, w, h);
+    for (let y = 0; y < h; y += step) {
+      const k = y / h; /* baş sakin, dokunaçlar aşağı indikçe daha çok dalgalanır */
+      const dx = Math.sin(t * 1.5 - k * 7) * m * (.12 + k * k * .55) + Math.sin(t * .8) * m * .25;
+      ag.drawImage(art, 0, y, w, step + 1, dx, y + Math.sin(t * 1.1) * h * .008, w, step + 1);
     }
   };
 
-  let currentLang = 'en';
-  let currentSlide = 0;
-  let slideTimer = null;
-
-  /* --- 2. Language Application --- */
-  function applyLang(lang) {
-    currentLang = I18N[lang] ? lang : 'en';
-    const t = I18N[currentLang];
-    document.documentElement.lang = currentLang;
-    document.title = t.pageTitle;
-
-    document.querySelectorAll('[data-i18n]').forEach((el) => {
-      const key = el.dataset.i18n;
-      if (t[key] !== undefined) el.textContent = t[key];
-    });
-
-    document.querySelectorAll('[data-i18n-html]').forEach((el) => {
-      const key = el.dataset.i18nHtml;
-      if (t[key] !== undefined) el.innerHTML = t[key];
-    });
-
-    // Update tag lists
-    const updateTags = (selector, list) => {
-      const nodes = document.querySelectorAll(selector);
-      nodes.forEach((n, i) => {
-        if (list[i]) n.textContent = list[i];
-      });
-    };
-    updateTags('#keske-tags .game-tag', t.keskeTags);
-    updateTags('#xeno-tags .game-tag', t.xenoTags);
-
-    // Update shot toggle buttons based on active state
-    document.querySelectorAll('.game-card').forEach((card) => {
-      const btn = card.querySelector('.shot-toggle');
-      if (btn) {
-        btn.textContent = card.classList.contains('show-shot') ? t.coverBtn : t.previewBtn;
-      }
-    });
-
-    // Update theater caption
-    updateSlideCaption();
-
-    // Toggle button states
-    document.querySelectorAll('.lang-btn').forEach((btn) => {
-      const active = btn.dataset.lang === currentLang;
-      btn.classList.toggle('active', active);
-      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-    });
-
-    try {
-      localStorage.setItem('ae_lang', currentLang);
-    } catch (_) {}
-  }
-
-  /* --- 3. Featured Game Interactive Media Theater --- */
-  const stageImgs = Array.from(document.querySelectorAll('#furnace-stage img'));
-  const thumbBtns = Array.from(document.querySelectorAll('#furnace-thumbs .thumb-btn'));
-  const captionEl = document.getElementById('furnace-caption');
-
-  function updateSlideCaption() {
-    if (!captionEl) return;
-    const caps = I18N[currentLang].furnaceCaptions;
-    captionEl.textContent = caps[currentSlide] || '';
-  }
-
-  function selectSlide(idx, userTriggered = false) {
-    currentSlide = ((idx % stageImgs.length) + stageImgs.length) % stageImgs.length;
-    stageImgs.forEach((img, i) => img.classList.toggle('active', i === currentSlide));
-    thumbBtns.forEach((btn, i) => {
-      const active = i === currentSlide;
-      btn.classList.toggle('active', active);
-      btn.setAttribute('aria-selected', active ? 'true' : 'false');
-    });
-    updateSlideCaption();
-    if (userTriggered) restartSlideAutoplay();
-  }
-
-  function restartSlideAutoplay() {
-    if (slideTimer) clearInterval(slideTimer);
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    slideTimer = setInterval(() => {
-      if (!document.hidden && !lightbox.classList.contains('open')) {
-        selectSlide(currentSlide + 1, false);
-      }
-    }, 5200);
-  }
-
-  thumbBtns.forEach((btn, i) => {
-    btn.addEventListener('click', () => selectSlide(i, true));
+  const dot = (stops) => {
+    const c = document.createElement('canvas'); c.width = c.height = 64;
+    const x = c.getContext('2d'), r = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+    stops.forEach(([o, col]) => r.addColorStop(o, col)); x.fillStyle = r; x.fillRect(0, 0, 64, 64); return c;
+  };
+  const R = Math.random;
+  /* Her panelin havası: oyunun kendi parçacığı. u, v sahne içindeki yer (0-1). */
+  const air = {
+    'p-shadeleash': { n: 26, add: true, img: dot([[0, '#f3dcff'], [.25, 'rgba(190,120,255,.8)'], [1, 'rgba(120,50,255,0)']]), make: () => ({ u: R(), v: 1.05, s: .006 + R() * .012, du: (R() - .5) * .02, dv: -.03 - R() * .05, l: 9 }) },
+    'p-furnace': { n: 60, add: true, img: dot([[0, '#fff3c4'], [.22, 'rgba(255,170,50,.95)'], [1, 'rgba(255,60,0,0)']]), make: () => ({ u: .2 + R() * .65, v: .75 + R() * .3, s: .005 + R() * .014, du: (R() - .5) * .07, dv: -.12 - R() * .2, l: 3.4 }) },
+    'p-xeno': { n: 26, add: true, img: dot([[0, '#eafffb'], [.2, 'rgba(90,250,230,.75)'], [1, 'rgba(0,160,200,0)']]), make: () => ({ u: R(), v: R(), s: .004 + R() * .012, du: (R() - .5) * .03, dv: -.01 - R() * .03, l: 7 }) },
+    'p-keske': { n: 24, img: null, make: () => ({ u: R() * 1.2, v: -.03, s: .003 + R() * .006, du: -.08, dv: .12 + R() * .22, l: 7, c: R() > .5 ? '#c9bda6' : '#8d8496' }) },
+    'p-ptyps': { n: 12, img: dot([[0, 'rgba(74,48,56,.6)'], [.5, 'rgba(84,54,62,.28)'], [1, 'rgba(84,54,62,0)']]), make: () => ({ u: .43 + R() * .1, v: .3, s: .05, gs: .035, du: .045 + R() * .02, dv: -.03 - R() * .012, l: 6 }) },
+  };
+  const scenes = $('.panel', panels).map((el) => {
+    const key = [...el.classList].find((c) => air[c]), a = air[key];
+    const ps = Array.from({ length: Math.round(a.n * (innerWidth < 760 ? .5 : 1)) }, () => { const p = a.make(); p.t = R() * p.l; return p; });
+    return { el, stage: el.querySelector('.stage'), a, ps };
   });
 
-  /* --- 4. Fullscreen Lightbox --- */
-  const lightbox = document.getElementById('lightbox');
-  const lightboxImg = document.getElementById('lightbox-img');
-  const lightboxCap = document.getElementById('lightbox-cap');
-  const lightboxClose = document.getElementById('lightbox-close');
-  const furnaceStage = document.getElementById('furnace-stage');
+  let dpr = 1;
+  const size = () => { dpr = Math.min(devicePixelRatio || 1, 1.5); fx.width = panels.clientWidth * dpr; fx.height = panels.clientHeight * dpr; };
+  size(); addEventListener('resize', size);
 
-  function openLightbox() {
-    const activeImg = stageImgs[currentSlide];
-    if (!activeImg) return;
-    lightboxImg.src = activeImg.src;
-    lightboxImg.alt = activeImg.alt;
-    lightboxCap.textContent = I18N[currentLang].furnaceCaptions[currentSlide] || '';
-    lightbox.classList.add('open');
-    lightbox.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-  }
+  const drawAir = (dt) => {
+    const box = panels.getBoundingClientRect(), H = box.height;
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, box.width, H);
+    const slant = parseFloat(getComputedStyle(panels).getPropertyValue('--k')) * H;
+    scenes.forEach(({ el, stage, a, ps }) => {
+      const p = el.getBoundingClientRect(), s = stage.getBoundingClientRect();
+      const x0 = p.left - box.left, x1 = p.right - box.left, sx = s.left - box.left, sy = s.top - box.top;
+      const last = el === scenes[scenes.length - 1].el && innerWidth >= 1180;
+      g.save(); g.beginPath(); g.moveTo(x0 + slant, 0); g.lineTo(x1, 0); g.lineTo(last ? x1 : x1 - slant, H); g.lineTo(x0, H); g.closePath(); g.clip();
+      g.globalCompositeOperation = a.add ? 'lighter' : 'source-over';
+      ps.forEach((q) => {
+        q.t += dt; if (q.t > q.l) { Object.assign(q, a.make()); q.t = 0; }
+        const k = q.t / q.l, r = (q.s + (q.gs || 0) * q.t) * s.width;
+        const x = sx + (q.u + q.du * q.t + Math.sin(q.t * 2 + q.s * 900) * .008) * s.width, y = sy + (q.v + q.dv * q.t) * s.height;
+        g.globalAlpha = Math.min(1, k * 6, (1 - k) * 2.2);
+        if (a.img) g.drawImage(a.img, x - r * 2, y - r * 2, r * 4, r * 4); else { g.fillStyle = q.c; const z = Math.max(2, Math.round(r)); g.fillRect(Math.round(x / 2) * 2, Math.round(y / 2) * 2, z, z); }
+      });
+      g.restore();
+    });
+  };
 
-  function closeLightbox() {
-    lightbox.classList.remove('open');
-    lightbox.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-  }
+  let mx = 0, my = 0, px = 0, py = 0, last = 0, seen = true, raf = 0;
+  if (!calm) panels.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const b = panels.getBoundingClientRect(); mx = ((e.clientX - b.left) / b.width - .5) * -2; my = ((e.clientY - b.top) / b.height - .5) * -2;
+  });
+  const frame = (now) => {
+    raf = 0; if (!motion || !seen || document.hidden) { last = 0; return; }
+    if (last && now - last < 15) { go(); return; } /* hızlı ekranlarda da en çok 60 kare */
+    const dt = last ? Math.min(.05, (now - last) / 1000) : .016, t = now / 1000; last = now;
+    if (!calm) {
+      px += (mx - px) * .06; py += (my - py) * .06;
+      panels.style.setProperty('--px', (px + Math.sin(t * .35) * .35).toFixed(3)); panels.style.setProperty('--py', py.toFixed(3));
+    }
+    drawAlien(t); drawAir(dt); raf = requestAnimationFrame(frame);
+  };
+  const go = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) go(); }).observe(panels);
+  document.addEventListener('visibilitychange', go);
 
-  if (furnaceStage) {
-    furnaceStage.addEventListener('click', openLightbox);
-    furnaceStage.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openLightbox();
+  /* ---------- Bütün hareketi durduran tek düğme ---------- */
+  const still = document.querySelector('.still');
+  const setMotion = (on) => {
+    motion = on; root.classList.toggle('motion-off', !on);
+    still.setAttribute('aria-label', on ? say('Hareketi durdur', 'Pause motion') : say('Hareketi başlat', 'Play motion'));
+    videos.forEach((v) => { if (!on) v.pause(); else if (v.seen) play(v); });
+    if (on) go();
+  };
+  still.removeAttribute('aria-pressed');
+  still.addEventListener('click', () => { setMotion(!motion); store('motion', motion ? 'on' : 'off'); });
+  setMotion(motion);
+
+  /* ---------- Telefonda linkler ekrandan çıkınca üst şeritte Discord ve itch.io kalır ---------- */
+  new IntersectionObserver(([e]) => {
+    root.classList.toggle('past-links', !e.isIntersecting && e.boundingClientRect.top < 0);
+  }).observe(document.querySelector('.links'));
+
+  /* ---------- Telefondan gelen, oyun linkini kendine göndersin ---------- */
+  const send = document.querySelector('.send');
+  if (send && matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    const url = 'https://alteregointeractive.itch.io/';
+    const said = send.querySelector('.said');
+    send.hidden = false;
+    document.getElementById('send').addEventListener('click', async () => {
+      if (navigator.share) {
+        try { await navigator.share({ title: 'Alter Ego Interactive', url }); return; }
+        catch (e) { if (e.name === 'AbortError') return; }
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        said.textContent = say('Link kopyalandı.', 'Link copied.');
+      } catch (e) {
+        said.textContent = url;
       }
     });
   }
-  if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
-  if (lightbox) {
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) closeLightbox();
-    });
-  }
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
-  });
-
-  /* --- 5. Mobile / Tap Gameplay Preview Toggle on Archive Cards --- */
-  document.querySelectorAll('.shot-toggle').forEach((btn) => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      const card = btn.closest('.game-card');
-      if (!card) return;
-      const showing = card.classList.toggle('show-shot');
-      btn.textContent = showing ? I18N[currentLang].coverBtn : I18N[currentLang].previewBtn;
-    });
-  });
-
-  /* --- 6. Cursor-Tracking Spotlight & Hero Logo Subtle 3D Tilt --- */
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const finePointer = window.matchMedia('(pointer: fine)').matches;
-
-  if (!prefersReduced && finePointer) {
-    document.querySelectorAll('.spotlight-card').forEach((card) => {
-      card.addEventListener('pointermove', (e) => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
-      });
-    });
-
-    const heroFrame = document.querySelector('.hero-frame');
-    const heroLogo = document.querySelector('.hero-logo');
-    if (heroFrame && heroLogo) {
-      heroFrame.addEventListener('pointermove', (e) => {
-        const r = heroFrame.getBoundingClientRect();
-        const nx = (e.clientX - r.left) / r.width - 0.5;
-        const ny = (e.clientY - r.top) / r.height - 0.5;
-        heroLogo.style.transform = `rotateY(${nx * 10}deg) rotateX(${-ny * 8}deg) scale(1.02)`;
-      });
-      heroFrame.addEventListener('pointerleave', () => {
-        heroLogo.style.transform = '';
-      });
-    }
-  }
-
-  /* --- 8. Lightweight Floating Ember Particle Canvas --- */
-  const canvas = document.getElementById('ember-canvas');
-  if (canvas && !prefersReduced) {
-    const ctx = canvas.getContext('2d');
-    let w = 0;
-    let h = 0;
-    let particles = [];
-
-    function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      w = window.innerWidth;
-      h = window.innerHeight;
-      canvas.width = Math.floor(w * dpr);
-      canvas.height = Math.floor(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      const count = w < 720 ? 22 : 42;
-      particles = Array.from({ length: count }, () => spawnParticle(true));
-    }
-
-    function spawnParticle(randomY) {
-      const isEmber = Math.random() < 0.65;
-      return {
-        x: Math.random() * w,
-        y: randomY ? Math.random() * h : h + 12 + Math.random() * 60,
-        r: isEmber ? 1.1 + Math.random() * 1.9 : 0.9 + Math.random() * 1.3,
-        vy: -(0.18 + Math.random() * 0.45),
-        vx: (Math.random() - 0.5) * 0.22,
-        wobble: Math.random() * Math.PI * 2,
-        wobbleSpeed: 0.008 + Math.random() * 0.015,
-        alpha: 0.18 + Math.random() * 0.5,
-        hue: isEmber ? (18 + Math.random() * 24) : 40
-      };
-    }
-
-    function tick() {
-      ctx.clearRect(0, 0, w, h);
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-        p.wobble += p.wobbleSpeed;
-        p.x += p.vx + Math.sin(p.wobble) * 0.25;
-        p.y += p.vy;
-
-        if (p.y < -20 || p.x < -20 || p.x > w + 20) {
-          particles[i] = spawnParticle(false);
-          continue;
-        }
-
-        const fadeTop = Math.min(1, p.y / (h * 0.25));
-        const a = p.alpha * fadeTop;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `hsla(${p.hue}, 92%, 64%, ${a.toFixed(3)})`;
-        ctx.fill();
-      }
-      requestAnimationFrame(tick);
-    }
-
-    resize();
-    window.addEventListener('resize', resize, { passive: true });
-    requestAnimationFrame(tick);
-  }
-
-  /* --- 9. Scroll Reveal Observer --- */
-  const revealEls = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window && !prefersReduced) {
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            io.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
-    );
-    revealEls.forEach((el) => io.observe(el));
-  } else {
-    revealEls.forEach((el) => el.classList.add('visible'));
-  }
-
-  /* --- 10. Init Language & Autoplay --- */
-  document.querySelectorAll('.lang-btn').forEach((btn) => {
-    btn.addEventListener('click', () => applyLang(btn.dataset.lang));
-  });
-
-  let initialLang = 'en';
-  try {
-    const saved = localStorage.getItem('ae_lang');
-    if (saved === 'tr' || saved === 'en') {
-      initialLang = saved;
-    } else if (navigator.language && navigator.language.toLowerCase().startsWith('tr')) {
-      initialLang = 'tr';
-    }
-  } catch (_) {}
-
-  applyLang(initialLang);
-  selectSlide(0, false);
-  restartSlideAutoplay();
 })();
